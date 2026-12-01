@@ -124,9 +124,19 @@ export class FactionSheetApp extends HandlebarsApplicationMixin(ApplicationV2) {
             ephemerals.forEach(e => {
                 if (e.faction !== rawFaction.name) return;
                 const isLoc = e.isLocation || false;
+                const isMystified = e.mystified || false;
+                const opts = e.mystifyOptions || {};
+                const anyRevealed = (opts.revealName === true) || (opts.revealPic === true) || (opts.revealFaction === true) || (opts.revealAff === true) || (opts.revealBio === true);
+                const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
+
+                if (enforceMystify && (!anyRevealed || !opts.revealFaction)) return;
+
                 const actorData = {
-                    id: e.id, name: e.name, img: e.img || (isLoc ? "icons/svg/tower.svg" : "icons/svg/mystery-man.svg"),
-                    rank: e.factionRank || "", isEphemeral: true
+                    id: e.id,
+                    name: (enforceMystify && !opts.revealName) ? "Unknown Entity" : e.name,
+                    img: (enforceMystify && !opts.revealPic) ? "icons/svg/mystery-man.svg" : (e.img || (isLoc ? "icons/svg/tower.svg" : "icons/svg/mystery-man.svg")),
+                    rank: e.factionRank || "",
+                    isEphemeral: true
                 };
                 
                 if (isLoc) {

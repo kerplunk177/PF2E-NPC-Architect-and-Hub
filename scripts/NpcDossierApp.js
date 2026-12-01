@@ -9,6 +9,7 @@ export class PoiPublicSheetApp extends HandlebarsApplicationMixin(ApplicationV2)
         options.id = `public-sheet-poi-${poi.id}-${game.user.id}`;
         super(options);
         this.poi = poi;
+        this.previewAsPlayer = false;
     }
 
     static DEFAULT_OPTIONS = {
@@ -23,6 +24,22 @@ export class PoiPublicSheetApp extends HandlebarsApplicationMixin(ApplicationV2)
     };
 
     async _prepareContext(options) {
+        const notesJournal = game.journal.getName("NPC Dossier Shared Notes");
+        const ephemerals = notesJournal ? (notesJournal.getFlag("pf2e-npc-architect", "ephemeralNPCs") || []) : [];
+        const livePoi = ephemerals.find(e => e.id === this.poi.id);
+        if (livePoi) this.poi = livePoi;
+
+        const isGM = game.user.isGM;
+        const isMystified = this.poi.mystified || false;
+        const opts = this.poi.mystifyOptions || {};
+        const enforceMystify = isMystified && (!isGM || this.previewAsPlayer);
+
+        const hideName = enforceMystify && !opts.revealName;
+        const hidePic = enforceMystify && !opts.revealPic;
+        const hideFaction = enforceMystify && !opts.revealFaction;
+        const hideAff = enforceMystify && !opts.revealAff;
+        const hideBio = enforceMystify && !opts.revealBio;
+
         let rawAff = String(this.poi.affiliation || "").trim();
         let affLabel = "Neutral";
         let affClass = "neutral";
@@ -33,7 +50,11 @@ export class PoiPublicSheetApp extends HandlebarsApplicationMixin(ApplicationV2)
             affClass = rawAff.toLowerCase();
         }
 
-        const notesJournal = game.journal.getName("NPC Dossier Shared Notes");
+        if (hideAff) {
+            affLabel = "???";
+            affClass = "unknown";
+        }
+
         let rawNotes = notesJournal ? (notesJournal.getFlag("pf2e-npc-architect", `notes_${this.poi.id}`) || []) : [];
         
         let notesArray = [];
@@ -62,23 +83,27 @@ export class PoiPublicSheetApp extends HandlebarsApplicationMixin(ApplicationV2)
                 authorName: authorName,
                 color: cssColor,
                 timestamp: `${date.toLocaleDateString()} ${date.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}`,
-                canEdit: (n.userId === game.user.id) || game.user.isGM || (n.userId === "legacy")
+                canEdit: (n.userId === game.user.id) || isGM || (n.userId === "legacy")
             };
         });
 
         const enrich = (foundry.applications?.ux?.TextEditor?.implementation || TextEditor).enrichHTML;
-        const enrichedBio = this.poi.bioPublic ? await enrich(this.poi.bioPublic, { async: true }) : "";
+        const rawBio = hideBio ? "Records redacted." : (this.poi.bioPublic || "");
+        const enrichedBio = rawBio ? await enrich(rawBio, { async: true }) : "";
 
         for (const note of formattedNotes) {
             note.text = await enrich(note.text, { async: true });
         }
 
+        const defaultImg = this.poi.isLocation ? "icons/svg/tower.svg" : "icons/svg/mystery-man.svg";
+
         return {
-            actor: { name: this.poi.name, id: this.poi.id },
-            isGM: game.user.isGM,
-            isMystified: false,
-            displayImage: this.poi.img || "icons/svg/mystery-man.svg",
-            faction: this.poi.faction || "Unaligned",
+            actor: { name: hideName ? "Unknown Entity" : this.poi.name, id: this.poi.id },
+            isGM: isGM,
+            previewAsPlayer: this.previewAsPlayer,
+            isMystified: isMystified,
+            displayImage: hidePic ? "icons/svg/mystery-man.svg" : (this.poi.img || defaultImg),
+            faction: hideFaction ? "Unknown" : (this.poi.faction || "Unaligned"),
             affiliation: affLabel,
             affClass: affClass,
             bioPublic: enrichedBio,
@@ -125,11 +150,107 @@ export class PoiPublicSheetApp extends HandlebarsApplicationMixin(ApplicationV2)
             }
         });
         html.find('input, textarea').on('contextmenu', ev => ev.stopPropagation());
-        html.find('.mystify-toggle').hide();
+
+        html.find('.preview-toggle').click(ev => {
+            ev.preventDefault();
+            this.previewAsPlayer = !this.previewAsPlayer;
+            this.render({ force: true });
+        });
+
+        html.find('.mystify-toggle').click(async (ev) => {
+            ev.preventDefault();
+            const isMystified = this.poi.mystified || false;
+            const opts = this.poi.mystifyOptions || {};
+
+            const makeToggle = (id, label, isChecked) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.2); padding: 8px 12px; margin-bottom: 6px; border: 1px solid #4b4a44; border-radius: 4px;">
+                    <div style="color:#e0e0e0; font-size: 1.05em;">${label}</div>
+                    <label style="display:flex; align-items:center; cursor:pointer; gap: 10px;">
+                        <span class="toggle-status" style="font-weight: bold; font-size: 0.85em; text-transform: uppercase; color: ${isChecked ? '#44aa44' : '#aa4444'};">
+                            ${isChecked ? 'Revealed' : 'Hidden'}
+                        </span>
+                        <input type="checkbox" id="${id}" ${isChecked ? 'checked' : ''} style="width: 18px; height: 18px; margin: 0; cursor: pointer;">
+                    </label>
+                </div>
+            `;
+
+            const content = `
+                <form autocomplete="off">
+                    <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.4); padding: 10px; margin-bottom: 15px; border: 1px solid #5a5954; border-radius: 4px;">
+                        <div style="color:#e0e0e0; font-weight:bold;">Enable Mystification</div>
+                        <input type="checkbox" id="master-mystify" ${isMystified ? 'checked' : ''} style="width: 18px; height: 18px; margin: 0; cursor: pointer;">
+                    </div>
+                    <p style="color:#aaa; font-style: italic; margin-bottom: 15px; text-align: center;">Select which details are visible to players.</p>
+                    ${makeToggle('rev-name', 'Subject Name', opts.revealName)}
+                    ${makeToggle('rev-pic', 'Subject Portrait', opts.revealPic)}
+                    ${makeToggle('rev-faction', 'Faction', opts.revealFaction)}
+                    ${makeToggle('rev-aff', 'Party Affiliation', opts.revealAff)}
+                    ${makeToggle('rev-bio', 'Public Records', opts.revealBio)}
+                </form>
+            `;
+
+            new Dialog({
+                title: "Mystification Settings",
+                content: content,
+                buttons: {
+                    save: {
+                        label: "Save Settings",
+                        icon: '<i class="fas fa-save"></i>',
+                        callback: async (dHtml) => {
+                            const newOpts = {
+                                revealName: dHtml.find('#rev-name').is(':checked'),
+                                revealPic: dHtml.find('#rev-pic').is(':checked'),
+                                revealFaction: dHtml.find('#rev-faction').is(':checked'),
+                                revealAff: dHtml.find('#rev-aff').is(':checked'),
+                                revealBio: dHtml.find('#rev-bio').is(':checked')
+                            };
+                            const masterSwitch = dHtml.find('#master-mystify').is(':checked');
+
+                            const notesJournal = game.journal.getName("NPC Dossier Shared Notes");
+                            if (!notesJournal) return;
+                            const ephemerals = foundry.utils.deepClone(notesJournal.getFlag("pf2e-npc-architect", "ephemeralNPCs") || []);
+                            const idx = ephemerals.findIndex(e => e.id === this.poi.id);
+                            if (idx !== -1) {
+                                ephemerals[idx].mystified = masterSwitch;
+                                ephemerals[idx].mystifyOptions = newOpts;
+                                this.poi = ephemerals[idx];
+                                await notesJournal.setFlag("pf2e-npc-architect", "ephemeralNPCs", ephemerals);
+                            }
+
+                            this.render({ force: true });
+                            const dossier = foundry.applications.instances.get("npc-dossier-hub");
+                            if (dossier) dossier.render();
+                            game.socket.emit("module.pf2e-npc-architect", { action: "forceRefresh" });
+                        }
+                    }
+                },
+                default: "save",
+                render: (dHtml) => {
+                    const win = dHtml.closest('.window-content');
+                    win.css({ background: '#1c1b1a', color: '#e0e0e0', border: '1px solid #4b4a44' });
+                    win.find('.dialog-buttons').css({ margin: '0', padding: '10px 0 0 0', borderTop: '1px solid #444' });
+                    win.find('.dialog-button').css({ background: 'rgba(255,255,255,0.1)', border: '1px solid #5a5954', color: '#e0e0e0', margin: '0 5px' });
+
+                    dHtml.find('input[type="checkbox"]').not('#master-mystify').on('change', ev => {
+                        const box = $(ev.currentTarget);
+                        const statusSpan = box.siblings('.toggle-status');
+                        if (box.is(':checked')) {
+                            statusSpan.text('Revealed').css('color', '#44aa44');
+                        } else {
+                            statusSpan.text('Hidden').css('color', '#aa4444');
+                        }
+                    });
+                    dHtml.find('input').on('contextmenu', e => e.stopPropagation());
+                }
+            }, { classes: ["pf2e-npc-architect", "dialog", "dossier-dark-dialog"], width: 420 }).render(true);
+        });
 
         html.find('.profile-img').click(ev => {
             const src = $(ev.currentTarget).attr('src');
-            new ImagePopout(src, { title: this.poi.name }).render(true);
+            const isMystified = this.poi.mystified || false;
+            const opts = this.poi.mystifyOptions || {};
+            const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
+            new ImagePopout(src, { title: (enforceMystify && !opts.revealName) ? "Unknown Entity" : this.poi.name }).render(true);
         });
 
         const getNotesData = () => {
@@ -831,6 +952,26 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
         const ephemerals = notesJournal ? (notesJournal.getFlag("pf2e-npc-architect", "ephemeralNPCs") || []) : [];
 
         const ephemeralCards = ephemerals.map(poi => {
+            const isMystified = poi.mystified || false;
+            const opts = poi.mystifyOptions || {};
+            const anyRevealed = (opts.revealName === true) || (opts.revealPic === true) || (opts.revealFaction === true) || (opts.revealAff === true) || (opts.revealBio === true);
+            const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
+
+            if (enforceMystify && !anyRevealed) return null;
+
+            let mystifyBannerText = null;
+            let mystifyBannerClass = "";
+            if (game.user.isGM && isMystified) {
+                mystifyBannerText = anyRevealed ? "Partially Hidden" : "Fully Hidden";
+                mystifyBannerClass = anyRevealed ? "banner-partial" : "banner-full";
+            }
+
+            const hideName = enforceMystify && !opts.revealName;
+            const hidePic = enforceMystify && !opts.revealPic;
+            const hideFaction = enforceMystify && !opts.revealFaction;
+            const hideAff = enforceMystify && !opts.revealAff;
+            const hideBio = enforceMystify && !opts.revealBio;
+
             let affLabel = "Neutral";
             let affClass = "neutral";
             const validAffs = ["Allied", "Friendly", "Neutral", "Dislike", "Enemy", "Unknown"];
@@ -840,18 +981,22 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 affLabel = rawAff === "Unknown" ? "???" : rawAff;
                 affClass = rawAff.toLowerCase();
             }
+            if (hideAff) {
+                affLabel = "???";
+                affClass = "unknown";
+            }
 
             let safeFaction = poi.faction || "Unaligned";
-            if (isLoc && (safeFaction === "Unaligned" || safeFaction === "")) safeFaction = "Locations";
+            if (hideFaction) safeFaction = "Unknown";
+            else if (isLoc && (safeFaction === "Unaligned" || safeFaction === "")) safeFaction = "Locations";
 
-            // BUGFIX: Sanitize corrupted [object Object] data from legacy saves
             let safeRank = poi.factionRank || "";
             if (safeRank === "[object Object]" || typeof safeRank === "object") safeRank = "";
 
             return {
                 id: poi.id,
-                name: poi.name,
-                img: poi.img || (isLoc ? "icons/svg/tower.svg" : "icons/svg/mystery-man.svg"),
+                name: hideName ? "Unknown Entity" : poi.name,
+                img: hidePic ? "icons/svg/mystery-man.svg" : (poi.img || (isLoc ? "icons/svg/tower.svg" : "icons/svg/mystery-man.svg")),
                 status: "Alive",
                 statusClass: "",
                 role: isLoc ? "Location" : "Person of Interest",
@@ -862,11 +1007,13 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 factionRank: safeRank,
                 affiliation: affLabel,
                 affClass: affClass,
-                blurb: poi.bioPublic || (isLoc ? "No location details." : "No public details."),
+                blurb: hideBio ? "Records redacted." : (poi.bioPublic || (isLoc ? "No location details." : "No public details.")),
                 connections: [],
-                isEphemeral: true
+                isEphemeral: true,
+                mystifyBannerText: mystifyBannerText,
+                mystifyBannerClass: mystifyBannerClass
             };
-        });
+        }).filter(c => c !== null);
 
         cards.push(...ephemeralCards);
 
