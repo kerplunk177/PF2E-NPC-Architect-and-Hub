@@ -716,22 +716,26 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
         });
 
         const isAnimated = game.settings.get("pf2e-npc-architect", "enableAnimations");
+        const isCompact = game.settings.get("pf2e-npc-architect", "compactDossierLayout") || false;
 
         const cards = trackedActors.map(actor => {
             const flags = actor.getFlag("pf2e-npc-architect", "data") || {};
             const isMystified = actor.getFlag("pf2e-npc-architect", "mystified") || false;
             const opts = actor.getFlag("pf2e-npc-architect", "mystifyOptions") || {};
-    
+            const anyRevealed = (opts.revealName === true) || (opts.revealPic === true) || (opts.revealFaction === true) || (opts.revealAff === true) || (opts.revealBio === true) || (opts.revealConn === true);
+
+            const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
+
+            // Fully Hidden actors (mystified with zero revealed fields) are completely omitted for players
+            if (enforceMystify && !anyRevealed) return null;
+
             let mystifyBannerText = null;
             let mystifyBannerClass = "";
             if (game.user.isGM && isMystified) {
-                const anyRevealed = (opts.revealName === true) || (opts.revealPic === true) || (opts.revealFaction === true) || (opts.revealAff === true) || (opts.revealBio === true) || (opts.revealConn === true);
                 mystifyBannerText = anyRevealed ? "Partially Hidden" : "Fully Hidden";
                 mystifyBannerClass = anyRevealed ? "banner-partial" : "banner-full";
             }
             const isLocation = flags.isLocation || false;
-            
-            const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
             
             const hideName = enforceMystify && !opts.revealName;
             const hidePic = enforceMystify && !opts.revealPic;
@@ -821,7 +825,7 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 mystifyBannerText: mystifyBannerText,
                 mystifyBannerClass: mystifyBannerClass
             };
-        });
+        }).filter(c => c !== null);
 
         const notesJournal = game.journal.getName("NPC Dossier Shared Notes");
         const ephemerals = notesJournal ? (notesJournal.getFlag("pf2e-npc-architect", "ephemeralNPCs") || []) : [];
@@ -1016,7 +1020,8 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
             isGM: game.user.isGM,
             previewAsPlayer: this.previewAsPlayer, 
             currentSort: this.currentSort,
-            isAnimated: isAnimated 
+            isAnimated: isAnimated,
+            isCompact: isCompact
         };
     }
 
@@ -1041,6 +1046,12 @@ export class NpcDossierApp extends HandlebarsApplicationMixin(ApplicationV2) {
             ev.preventDefault();
             this.previewAsPlayer = !this.previewAsPlayer;
             this.render({ force: true });
+        });
+
+        html.find('.layout-toggle').click(async ev => {
+            ev.preventDefault();
+            const current = game.settings.get("pf2e-npc-architect", "compactDossierLayout") || false;
+            await game.settings.set("pf2e-npc-architect", "compactDossierLayout", !current);
         });
 
         html.find('input, textarea').on('contextmenu', ev => ev.stopPropagation());

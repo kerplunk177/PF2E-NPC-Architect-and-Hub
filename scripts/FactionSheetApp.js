@@ -99,7 +99,10 @@ export class FactionSheetApp extends HandlebarsApplicationMixin(ApplicationV2) {
                 
                 const isMystified = a.getFlag("pf2e-npc-architect", "mystified") || false;
                 const opts = a.getFlag("pf2e-npc-architect", "mystifyOptions") || {};
+                const anyRevealed = (opts.revealName === true) || (opts.revealPic === true) || (opts.revealFaction === true) || (opts.revealAff === true) || (opts.revealBio === true) || (opts.revealConn === true);
                 const enforceMystify = isMystified && (!game.user.isGM || this.previewAsPlayer);
+
+                if (enforceMystify && (!anyRevealed || !opts.revealFaction)) return;
                 
                 const actorData = {
                     id: a.id, name: (enforceMystify && !opts.revealName) ? "Unknown Entity" : a.name,

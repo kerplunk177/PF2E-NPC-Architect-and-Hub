@@ -41,11 +41,54 @@
         .pf2e-npc-architect .manage-factions-btn:hover { background: #fff; box-shadow: 0 0 5px rgba(255,255,255,0.5); }
 
         /* Scrollable Content Container */
-        .pf2e-npc-architect .dossier-content { flex: 1; overflow-y: auto; padding: 20px; overflow-x: hidden; }
+        .pf2e-npc-architect .dossier-content { flex: 1; min-height: 0; overflow-y: auto; padding: 20px; overflow-x: hidden; }
 
-        /* Grid & Factions */
+        /* Classic Stacked View (Default) */
         .pf2e-npc-architect .faction-group { margin-bottom: 30px; flex: 0 0 auto; }
+        .pf2e-npc-architect .faction-group.is-subfaction { margin-left: 30px; border-left: 3px solid var(--fac-color, #e0e0e0); padding-left: 15px; }
         .pf2e-npc-architect .faction-header { width: 100%; margin-bottom: 15px; }
+        .pf2e-npc-architect .cards-flex-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .pf2e-npc-architect .facilities-header { color: #aaa; border-bottom: 1px solid #4b4a44; margin: 18px 0 12px 0; padding-bottom: 5px; font-family: 'Modesto Condensed', serif; font-size: 1.2em; letter-spacing: 1px; }
+        .pf2e-npc-architect .facilities-header:first-child { margin-top: 0; }
+
+        /* Compact Flex Grid View */
+        .pf2e-npc-architect .dossier-content.compact-layout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            align-content: flex-start;
+            gap: 18px;
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-group {
+            margin-bottom: 0;
+            flex: 0 1 auto;
+            width: fit-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--fac-color, #e0e0e0) 14%, rgba(20, 19, 18, 0.9));
+            border: 1px solid color-mix(in srgb, var(--fac-color, #e0e0e0) 45%, #3a3935);
+            border-top: 3px solid var(--fac-color, #e0e0e0);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-group.is-subfaction {
+            margin-left: 0;
+            padding-left: 14px;
+            border-left: 3px dashed var(--fac-color, #e0e0e0);
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-header {
+            margin-bottom: 10px;
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-header hr {
+            background: color-mix(in srgb, var(--fac-color, #e0e0e0) 35%, transparent);
+            height: 1px;
+            margin: 8px 0 10px 0;
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-name-link {
+            font-size: 1.35em;
+            line-height: 1.15;
+        }
         
         .pf2e-npc-architect .faction-toggle { border: none; margin: 0; font-family: "Modesto Condensed", "Palatino Linotype", serif; font-size: 1.8em; color: #e0e0e0; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; user-select: none; }
         .pf2e-npc-architect .faction-toggle:hover { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.3); }
@@ -110,6 +153,10 @@
                 <option value="name" {{#if (eq currentSort "name")}}selected{{/if}}>Sort by Name (A-Z)</option>
                 <option value="affiliation" {{#if (eq currentSort "affiliation")}}selected{{/if}}>Sort by Affiliation</option>
             </select>
+            <button type="button" class="layout-toggle manage-factions-btn" title="Toggle between Stacked Rows and Compact Flex Grid">
+                <i class="fas {{#if isCompact}}fa-bars{{else}}fa-th-large{{/if}}"></i>
+                {{#if isCompact}}Stacked{{else}}Compact{{/if}}
+            </button>
             
             {{#if isGM}}
             <select class="campaign-filter dossier-sort">
@@ -142,9 +189,9 @@
     </div>
 
     <!-- SCROLLING GRID CONTENT -->
-    <div class="dossier-content">
+    <div class="dossier-content {{#if isCompact}}compact-layout{{/if}}">
         {{#each factionList}}
-            <div class="faction-group" style="{{#if isSubFaction}}margin-left: 30px; border-left: 3px solid {{color}}; padding-left: 15px;{{/if}}">
+            <div class="faction-group {{#if isSubFaction}}is-subfaction{{/if}}" style="--fac-color: {{color}};">
                 <div class="faction-header">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <i class="fas fa-chevron-down faction-toggle-icon" 
@@ -208,7 +255,7 @@
                     {{else}}
                         <!-- STANDARD CARD VIEW -->
                         {{#if personnelCards.length}}
-                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+                        <div class="cards-flex-row">
                             {{#each personnelCards}}
                                 <div class="dossier-card {{statusClass}} {{affClass}} {{#if isEphemeral}}ephemeral{{/if}}" data-id="{{id}}" style="border-top: 3px solid {{../color}};">
                                     <div class="card-image">
@@ -227,8 +274,8 @@
                         {{/if}}
                         
                         {{#if locationCards.length}}
-                        <h4 style="color: #aaa; border-bottom: 1px solid #4b4a44; margin-bottom: 15px; padding-bottom: 5px; font-family: 'Modesto Condensed', serif; font-size: 1.2em; letter-spacing: 1px;"><i class="fas fa-map-marked-alt"></i> Facilities</h4>
-                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <h4 class="facilities-header"><i class="fas fa-map-marked-alt"></i> Facilities</h4>
+                        <div class="cards-flex-row">
                             {{#each locationCards}}
                                 <div class="dossier-card {{statusClass}} {{affClass}} {{#if isEphemeral}}ephemeral{{/if}}" data-id="{{id}}" style="border-top: 3px solid {{../color}};">
                                     <div class="card-image">

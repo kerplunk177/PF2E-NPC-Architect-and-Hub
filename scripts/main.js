@@ -69,6 +69,19 @@ Hooks.once('init', async () => {
         default: true
     });
 
+    game.settings.register("pf2e-npc-architect", "compactDossierLayout", {
+        name: "Compact Flex Dossier Layout",
+        hint: "Displays factions in color-tinted flexbox containers that flow horizontally alongside each other instead of full-width stacked rows.",
+        scope: "client",
+        config: true,
+        type: Boolean,
+        default: false,
+        onChange: () => {
+            const dossier = foundry.applications.instances.get("npc-dossier-hub");
+            if (dossier) dossier.render();
+        }
+    });
+
     // --- NEW FACTION DATABASE SETTINGS ---
     game.settings.register("pf2e-npc-architect", "factionData", {
         name: "Faction Database",
