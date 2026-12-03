@@ -1,0 +1,468 @@
+<div class="pf2e-npc-architect dossier-master-wrapper {{#if isAnimated}}dossier-animated-bg{{else}}dossier-static-bg{{/if}}" style="height: 100%; display: flex; flex-direction: column;">
+
+    <style>
+        /* App Container & Backgrounds */
+        .pf2e-npc-architect.dossier-master-wrapper { position: relative; overflow: hidden; }
+        .pf2e-npc-architect.dossier-static-bg { background: #1c1b1a; }
+
+        @keyframes rollingFog { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .pf2e-npc-architect.dossier-animated-bg { background: linear-gradient(110deg, #080808, #1c1b1a, #050505, #1a1918, #0a0a0a) !important; background-size: 400% 400% !important; animation: rollingFog 30s ease-in-out infinite !important; }
+
+        /* Pinned Top Controls */
+        .pf2e-npc-architect .dossier-controls {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            padding: 12px 18px;
+            background: rgba(24, 23, 22, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #353430;
+            flex: 0 0 auto;
+            z-index: 100;
+        }
+        .pf2e-npc-architect .control-left { display: flex; gap: 8px; flex: 1; align-items: center; min-width: 280px; }
+        .pf2e-npc-architect .control-right { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .pf2e-npc-architect .dossier-search,
+        .pf2e-npc-architect .dossier-sort,
+        .pf2e-npc-architect .manage-factions-btn {
+            color: #111 !important;
+            background: rgba(255,255,255,0.92);
+            border: 1px solid #4b4a44;
+            padding: 5px 10px;
+            border-radius: 4px;
+            height: 32px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .pf2e-npc-architect .dossier-search { flex: 1; min-width: 190px; max-width: 380px; }
+        .pf2e-npc-architect .dossier-sort { width: auto !important; flex: 0 0 auto; }
+
+        .pf2e-npc-architect .manage-factions-btn { cursor: pointer; transition: background 0.15s ease; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.88em; white-space: nowrap; }
+        .pf2e-npc-architect .manage-factions-btn:hover { background: #fff; box-shadow: 0 0 5px rgba(255,255,255,0.4); }
+
+        /* Pinned Quick-Filter Ops Strip */
+        .pf2e-npc-architect .dossier-filter-bar {
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            padding: 8px 18px;
+            background: rgba(16, 15, 14, 0.94);
+            border-bottom: 2px solid #45443e;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            flex: 0 0 auto;
+            z-index: 95;
+        }
+        .pf2e-npc-architect .filter-group {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+        }
+        .pf2e-npc-architect .filter-divider {
+            width: 1px; height: 18px; background: #3a3934; margin: 0 4px;
+        }
+        .pf2e-npc-architect .filter-segmented {
+            display: inline-flex; background: #0e0e0d; border: 1px solid #353430; border-radius: 4px; padding: 2px; gap: 2px;
+        }
+        .pf2e-npc-architect .filter-pill {
+            height: 24px; padding: 0 9px; border-radius: 3px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #3a3934;
+            color: #aaa79e;
+            font-size: 0.76em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+            transition: all 0.14s ease; width: auto; line-height: 1;
+        }
+        .pf2e-npc-architect .filter-segmented .filter-pill { border: none; background: transparent; height: 22px; }
+        .pf2e-npc-architect .filter-pill:hover { color: #f2f0ea; background: rgba(255, 255, 255, 0.11); box-shadow: none; }
+        .pf2e-npc-architect .filter-pill.active {
+            background: rgba(212, 163, 74, 0.22);
+            border-color: #d4a34a;
+            color: #ffe3a8;
+        }
+        .pf2e-npc-architect .filter-segmented .filter-pill.active {
+            background: #2f2d28; color: #f0ca7d; box-shadow: inset 0 0 0 1px #5c5950;
+        }
+
+        /* Affiliation Filter Pill Accents */
+        .pf2e-npc-architect .filter-aff-pill[data-aff="allied"].active   { background: rgba(46, 139, 87, 0.3);  border-color: #2e8b57; color: #9df5c2; }
+        .pf2e-npc-architect .filter-aff-pill[data-aff="friendly"].active { background: rgba(70, 130, 180, 0.3); border-color: #4682b4; color: #b5dcff; }
+        .pf2e-npc-architect .filter-aff-pill[data-aff="neutral"].active  { background: rgba(150, 150, 150, 0.28); border-color: #999; color: #fff; }
+        .pf2e-npc-architect .filter-aff-pill[data-aff="dislike"].active  { background: rgba(210, 105, 30, 0.3); border-color: #d2691e; color: #ffd1a8; }
+        .pf2e-npc-architect .filter-aff-pill[data-aff="enemy"].active    { background: rgba(178, 34, 34, 0.35); border-color: #cc4444; color: #ffb3b3; }
+        .pf2e-npc-architect .filter-aff-pill[data-aff="unknown"].active  { background: rgba(120, 120, 120, 0.3); border-color: #888; color: #e8e8e8; }
+
+        .pf2e-npc-architect .clear-filters-btn {
+            background: rgba(190, 62, 62, 0.2); border-color: #aa4444; color: #ffaaaa;
+        }
+        .pf2e-npc-architect .clear-filters-btn:hover { background: rgba(190, 62, 62, 0.38); color: #fff; }
+        .pf2e-npc-architect .filter-result-count {
+            font-size: 0.76em; font-weight: 700; color: #88857d; text-transform: uppercase; letter-spacing: 0.6px;
+        }
+
+        /* Scrollable Content Container */
+        .pf2e-npc-architect .dossier-content { flex: 1; min-height: 0; overflow-y: auto; padding: 20px; overflow-x: hidden; }
+
+        /* Classic Stacked View (Default) */
+        .pf2e-npc-architect .faction-group { margin-bottom: 30px; flex: 0 0 auto; }
+        .pf2e-npc-architect .faction-group.is-subfaction { margin-left: 30px; border-left: 3px solid var(--fac-color, #e0e0e0); padding-left: 15px; }
+        .pf2e-npc-architect .faction-header { width: 100%; margin-bottom: 15px; }
+        .pf2e-npc-architect .cards-flex-row { display: flex; flex-wrap: wrap; gap: 10px; }
+        .pf2e-npc-architect .facilities-header { color: #aaa; border-bottom: 1px solid #4b4a44; margin: 18px 0 12px 0; padding-bottom: 5px; font-family: 'Modesto Condensed', serif; font-size: 1.2em; letter-spacing: 1px; }
+        .pf2e-npc-architect .facilities-block:first-child .facilities-header { margin-top: 0; }
+
+        /* Compact Flex Grid View */
+        .pf2e-npc-architect .dossier-content.compact-layout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            align-content: flex-start;
+            gap: 18px;
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-group {
+            margin-bottom: 0;
+            flex: 0 1 auto;
+            width: fit-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border-radius: 6px;
+            background: color-mix(in srgb, var(--fac-color, #e0e0e0) 14%, rgba(20, 19, 18, 0.9));
+            border: 1px solid color-mix(in srgb, var(--fac-color, #e0e0e0) 45%, #3a3935);
+            border-top: 3px solid var(--fac-color, #e0e0e0);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-group.is-subfaction {
+            margin-left: 0;
+            padding-left: 14px;
+            border-left: 3px dashed var(--fac-color, #e0e0e0);
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-header { margin-bottom: 10px; }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-header hr {
+            background: color-mix(in srgb, var(--fac-color, #e0e0e0) 35%, transparent);
+            height: 1px;
+            margin: 8px 0 10px 0;
+        }
+        .pf2e-npc-architect .dossier-content.compact-layout .faction-name-link { font-size: 1.35em; line-height: 1.15; }
+
+        .pf2e-npc-architect .faction-header hr { border: 0; height: 2px; background: #5a5954; margin-top: 5px; }
+        .pf2e-npc-architect .hidden-by-search { display: none !important; }
+
+        /* Cards */
+        .pf2e-npc-architect .dossier-card { flex: 0 0 220px; width: 220px; height: 380px; background: rgba(255,255,255,0.95); border: 1px solid #7a7971; border-radius: 4px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column; overflow: hidden; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); }
+        .pf2e-npc-architect .dossier-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.6); border-color: #a8a69d; }
+
+        /* Ephemeral Card Styling */
+        .pf2e-npc-architect .dossier-card.ephemeral { border: 1px dashed #7a7971 !important; background: rgba(0,0,0,0.4); }
+        .pf2e-npc-architect .dossier-card.ephemeral .card-title { color: #e0e0e0 !important; border-bottom-color: #5a5954 !important; }
+        .pf2e-npc-architect .dossier-card.ephemeral .card-blurb { color: #ccc !important; }
+
+        .pf2e-npc-architect .card-image { height: 220px; background: #111; border-bottom: 2px solid #4b4a44; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; }
+        .pf2e-npc-architect .card-image img { width: 100%; height: 100%; object-fit: cover; object-position: top center; border: none; }
+
+        /* Tabletop Micro-Widgets (Bottom Corners of Portrait) */
+        .pf2e-npc-architect .card-widget-btn.find-on-scene-btn {
+            position: absolute; bottom: 6px; left: 6px; z-index: 12;
+            height: 22px; padding: 0 7px; border-radius: 3px; width: auto;
+            background: rgba(18, 22, 26, 0.86);
+            border: 1px solid #56a8e8;
+            color: #c2e5ff;
+            font-size: 0.72em; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+            display: inline-flex; align-items: center; gap: 4px;
+            cursor: pointer; transition: all 0.15s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+        }
+        .pf2e-npc-architect .card-widget-btn.find-on-scene-btn:hover {
+            background: #2b6ea3; color: #fff; border-color: #9dd4ff; transform: scale(1.04);
+        }
+
+        .pf2e-npc-architect .card-note-badge {
+            position: absolute; bottom: 6px; right: 6px; z-index: 12;
+            height: 22px; padding: 0 7px; border-radius: 3px;
+            background: rgba(18, 17, 16, 0.86);
+            border: 1px solid #d4a34a;
+            color: #ffe3a8;
+            font-size: 0.74em; font-weight: 700;
+            display: inline-flex; align-items: center; gap: 4px;
+            pointer-events: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+        }
+
+        .pf2e-npc-architect .card-content { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; }
+        .pf2e-npc-architect .card-title { margin: 0 0 8px 0; font-size: 1.1em; font-weight: bold; border-bottom: 1px solid #ccc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; color: #111; }
+        .pf2e-npc-architect .card-meta { display: block; width: 100%; margin-bottom: 10px; }
+
+        /* Badges */
+        .pf2e-npc-architect .aff-badge.allied { color: #2e8b57; background: #e0f8e0; border: 1px solid #2e8b57; }
+        .pf2e-npc-architect .aff-badge.friendly { color: #4682b4; background: #e6f2ff; border: 1px solid #4682b4; }
+        .pf2e-npc-architect .aff-badge.neutral { color: #555; background: #eee; border: 1px solid #ccc; }
+        .pf2e-npc-architect .aff-badge.dislike { color: #d2691e; background: #ffe6cc; border: 1px solid #d2691e; }
+        .pf2e-npc-architect .aff-badge.enemy { color: #8b0000; background: #ffcccc; border: 1px solid #8b0000; }
+        .pf2e-npc-architect .aff-badge.unknown { color: #555; background: #dbdbdb; border: 1px dashed #777; }
+        .pf2e-npc-architect .aff-badge { display: block; width: 100%; text-align: center; padding: 4px 0; border-radius: 4px; font-size: 0.75em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
+
+        .pf2e-npc-architect .card-blurb { font-size: 0.85em; color: #333; margin: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; line-height: 1.3em; text-align: center; font-style: italic; }
+
+        .pf2e-npc-architect .status-deceased { filter: grayscale(100%) contrast(1.1) !important; opacity: 0.6 !important; }
+        .pf2e-npc-architect .status-missing { filter: sepia(60%) hue-rotate(180deg) !important; opacity: 0.8 !important; }
+
+        .pf2e-npc-architect .gm-mystify-banner { position: absolute; top: 0; left: 0; width: 100%; padding: 4px 0; text-align: center; font-size: 0.85em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.5); z-index: 10; pointer-events: none; }
+        .pf2e-npc-architect .banner-full { background: rgba(170, 68, 68, 0.85); border-bottom: 2px solid #ff6666; }
+        .pf2e-npc-architect .banner-partial { background: rgba(200, 120, 0, 0.85); border-bottom: 2px solid #ffaa00; }
+
+        /* Org Chart CSS */
+        .pf2e-npc-architect .org-tree { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 10px 0; margin-bottom: 20px; width: 100%; }
+        .pf2e-npc-architect .org-tier { display: flex; flex-direction: column; align-items: center; position: relative; width: 100%; }
+        .pf2e-npc-architect .org-tier:not(:last-child)::after { content: ''; position: absolute; bottom: -40px; left: 50%; width: 2px; height: 40px; background: #5a5954; transform: translateX(-50%); }
+        .pf2e-npc-architect .org-tier-title { font-size: 0.85em; color: var(--tier-color, #e0e0e0); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; background: #1c1b1a; padding: 4px 12px; border-radius: 3px; border: 1px solid var(--tier-color, #e0e0e0); box-shadow: 0 0 8px rgba(0,0,0,0.8), 0 0 4px var(--tier-color, #e0e0e0) inset; z-index: 2; }
+        .pf2e-npc-architect .org-nodes { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; width: 100%; }
+        .pf2e-npc-architect .org-node { position: relative; display: flex; flex-direction: column; align-items: center; background: rgba(0,0,0,0.6); border: 1px solid var(--tier-color, #e0e0e0) !important; border-radius: 5px !important; padding: 12px; width: 150px; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; box-shadow: 0 4px 6px rgba(0,0,0,0.6), 0 0 6px var(--tier-color, #e0e0e0) !important; z-index: 2; }
+        .pf2e-npc-architect .ephemeral-node { border-style: dashed !important; }
+        .pf2e-npc-architect .org-node:hover { transform: translateY(-3px); box-shadow: 0 6px 12px rgba(0,0,0,0.8), 0 0 15px var(--tier-color, #e0e0e0) !important; }
+        .pf2e-npc-architect .org-node img { width: 100px !important; height: 100px !important; border-radius: 50% !important; object-fit: cover !important; object-position: top center !important; border: 2px solid var(--tier-color, #e0e0e0) !important; margin-bottom: 10px; background: #111; }
+        .pf2e-npc-architect .org-node-name { font-size: 1em; font-weight: bold; color: #e0e0e0; line-height: 1.2; word-wrap: break-word; }
+        .pf2e-npc-architect .org-node-notes { position: absolute; top: 6px; right: 6px; font-size: 0.7em; font-weight: 700; color: #ffe3a8; background: rgba(18, 17, 16, 0.85); border: 1px solid #d4a34a; border-radius: 3px; padding: 1px 5px; }
+    </style>
+
+    <!-- PINNED TOP CONTROLS -->
+    <div class="dossier-controls">
+        <div class="control-left">
+            <input type="text" class="dossier-search" value="{{searchValue}}" placeholder="Deep search names, bios, ranks, notes...">
+            <select class="dossier-sort">
+                <option value="name" {{#if (eq currentSort "name")}}selected{{/if}}>Sort by Name (A-Z)</option>
+                <option value="affiliation" {{#if (eq currentSort "affiliation")}}selected{{/if}}>Sort by Affiliation</option>
+            </select>
+            <button type="button" class="layout-toggle manage-factions-btn" title="Toggle between Stacked Rows and Compact Flex Grid">
+                <i class="fas {{#if isCompact}}fa-bars{{else}}fa-th-large{{/if}}"></i>
+                {{#if isCompact}}Stacked{{else}}Compact{{/if}}
+            </button>
+
+            {{#if isGM}}
+            <select class="campaign-filter dossier-sort">
+                {{#each campaignOptions}}
+                    <option value="{{this.name}}" {{#if this.isSelected}}selected{{/if}}>{{this.name}}</option>
+                {{/each}}
+            </select>
+            {{/if}}
+        </div>
+
+        <div class="control-right">
+            <button type="button" data-action="createPoi" class="manage-factions-btn" title="Add Person of Interest">
+                <i class="fas fa-feather-alt"></i> Add POI
+            </button>
+
+            {{#if isGM}}
+            <button type="button" class="preview-toggle manage-factions-btn" title="Toggle Player View">
+                <i class="fas {{#if previewAsPlayer}}fa-user-tie{{else}}fa-users{{/if}}"></i>
+                {{#if previewAsPlayer}}GM View{{else}}Player View{{/if}}
+            </button>
+            <button type="button" data-action="assignPersonnel" class="manage-factions-btn">
+                <i class="fas fa-users-cog"></i> Assign
+            </button>
+            <button type="button" data-action="manageFactions" class="manage-factions-btn">
+                <i class="fas fa-list-ol"></i> Factions
+            </button>
+            {{/if}}
+        </div>
+    </div>
+
+    <!-- PINNED QUICK-FILTER OPS BAR -->
+    <div class="dossier-filter-bar">
+        <div class="filter-group">
+            <div class="filter-segmented">
+                <button type="button" class="filter-pill filter-type-btn {{#if (eq filterEntityType "all")}}active{{/if}}" data-type="all">All</button>
+                <button type="button" class="filter-pill filter-type-btn {{#if (eq filterEntityType "personnel")}}active{{/if}}" data-type="personnel"><i class="fas fa-user"></i> Personnel</button>
+                <button type="button" class="filter-pill filter-type-btn {{#if (eq filterEntityType "locations")}}active{{/if}}" data-type="locations"><i class="fas fa-map-marker-alt"></i> Locations</button>
+            </div>
+
+            <span class="filter-divider"></span>
+
+            <button type="button" class="filter-pill filter-deceased-btn {{#if filterHideDeceased}}active{{/if}}" title="Hide Deceased entities">
+                <i class="fas fa-skull"></i> Hide Deceased
+            </button>
+            <button type="button" class="filter-pill filter-empty-btn {{#if filterHideEmpty}}active{{/if}}" title="Hide Factions with zero visible members">
+                <i class="fas fa-eye-slash"></i> Hide Empty
+            </button>
+
+            <span class="filter-divider"></span>
+
+            {{#each affFilterPills}}
+                <button type="button" class="filter-pill filter-aff-pill {{#if this.active}}active{{/if}}" data-aff="{{this.key}}">{{this.label}}</button>
+            {{/each}}
+        </div>
+
+        <div class="filter-group">
+            <span class="filter-result-count"></span>
+            <button type="button" class="filter-pill clear-filters-btn" style="display: none;" title="Reset all search & filters">
+                <i class="fas fa-times"></i> Reset
+            </button>
+        </div>
+    </div>
+
+    <!-- SCROLLING GRID CONTENT -->
+    <div class="dossier-content {{#if isCompact}}compact-layout{{/if}}">
+        {{#each factionList}}
+            <div class="faction-group {{#if isSubFaction}}is-subfaction{{/if}}" style="--fac-color: {{color}};">
+                <div class="faction-header">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-chevron-down faction-toggle-icon"
+                           style="color: {{color}}; cursor: pointer; font-size: 1.1em; transition: transform 0.2s;"
+                           title="Expand / Collapse"
+                           onmouseover="this.style.transform='scale(1.3)'"
+                           onmouseout="this.style.transform='scale(1)'"></i>
+
+                        {{#if img}}
+                        <img src="{{img}}" style="width: 36px; height: 36px; object-fit: contain; border-radius: 4px; border: 1px solid {{color}}; background: rgba(0,0,0,0.4);" title="{{name}} Logo">
+                        {{/if}}
+
+                        <h2 class="faction-name-link" data-id="{{id}}"
+                            style="color: {{color}}; text-shadow: 1px 1px 2px black; margin: 0; cursor: pointer; transition: filter 0.2s;"
+                            title="View Faction Profile"
+                            onmouseover="this.style.filter='brightness(1.3)'"
+                            onmouseout="this.style.filter='brightness(1)'">
+                            {{name}}
+                        </h2>
+                    </div>
+                    <hr style="border-color: #4b4a44; margin: 5px 0 15px 0;">
+                </div>
+
+                <div class="dossier-grid">
+                    {{#if displayAsTree}}
+                        <!-- ORG CHART VIEW -->
+                        <div class="org-tree">
+                            {{#each hierarchy}}
+                            <div class="org-tier" style="--tier-color: {{this.color}};">
+                                <div class="org-tier-title">{{this.rank}}</div>
+                                <div class="org-nodes">
+                                    {{#each this.actors}}
+                                    <div class="org-node {{this.statusClass}} {{#if this.isEphemeral}}ephemeral-node{{/if}}"
+                                         data-id="{{this.id}}"
+                                         data-ephemeral="{{this.isEphemeral}}"
+                                         data-search="{{this.searchBlob}}"
+                                         data-status="{{this.status}}"
+                                         data-aff="{{this.affClass}}"
+                                         data-location="false"
+                                         title="{{this.name}}">
+                                        {{#if this.noteCount}}
+                                            <span class="org-node-notes" title="{{this.noteCount}} Party Note(s)"><i class="fas fa-sticky-note"></i> {{this.noteCount}}</span>
+                                        {{/if}}
+                                        <img src="{{this.img}}">
+                                        <div class="org-node-name">{{this.name}}</div>
+                                    </div>
+                                    {{/each}}
+                                </div>
+                            </div>
+                            {{/each}}
+
+                            {{#if locHierarchy.length}}
+                            <div class="org-loc-section" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 40px;">
+                                <div style="width: 100%; border-top: 1px solid #4b4a44; margin: 10px 0; position: relative;">
+                                    <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: #1c1b1a; padding: 0 10px; color: #888; font-size: 0.85em; text-transform: uppercase; letter-spacing: 2px;"><i class="fas fa-map-marked-alt"></i> Controlled Facilities</span>
+                                </div>
+                                {{#each locHierarchy}}
+                                <div class="org-tier" style="--tier-color: {{this.color}};">
+                                    <div class="org-tier-title">{{this.rank}}</div>
+                                    <div class="org-nodes">
+                                        {{#each this.actors}}
+                                        <div class="org-node {{this.statusClass}} {{#if this.isEphemeral}}ephemeral-node{{/if}}"
+                                             data-id="{{this.id}}"
+                                             data-ephemeral="{{this.isEphemeral}}"
+                                             data-search="{{this.searchBlob}}"
+                                             data-status="{{this.status}}"
+                                             data-aff="{{this.affClass}}"
+                                             data-location="true"
+                                             title="{{this.name}}">
+                                            {{#if this.noteCount}}
+                                                <span class="org-node-notes" title="{{this.noteCount}} Party Note(s)"><i class="fas fa-sticky-note"></i> {{this.noteCount}}</span>
+                                            {{/if}}
+                                            <img src="{{this.img}}">
+                                            <div class="org-node-name">{{this.name}}</div>
+                                        </div>
+                                        {{/each}}
+                                    </div>
+                                </div>
+                                {{/each}}
+                            </div>
+                            {{/if}}
+                        </div>
+                    {{else}}
+                        <!-- STANDARD CARD VIEW -->
+                        {{#if personnelCards.length}}
+                        <div class="cards-flex-row">
+                            {{#each personnelCards}}
+                                <div class="dossier-card {{statusClass}} {{affClass}} {{#if isEphemeral}}ephemeral{{/if}}"
+                                     data-id="{{id}}"
+                                     data-search="{{searchBlob}}"
+                                     data-status="{{status}}"
+                                     data-aff="{{affClass}}"
+                                     data-location="false"
+                                     style="border-top: 3px solid {{../color}};">
+                                    <div class="card-image">
+                                        <img src="{{img}}" title="View Portrait" />
+                                        {{#if mystifyBannerText}}
+                                            <div class="gm-mystify-banner {{mystifyBannerClass}}">{{mystifyBannerText}}</div>
+                                        {{/if}}
+                                        {{#if onScene}}
+                                            <button type="button" class="card-widget-btn find-on-scene-btn" data-id="{{id}}" title="Pan camera to token on active scene">
+                                                <i class="fas fa-crosshairs"></i> Scene
+                                            </button>
+                                        {{/if}}
+                                        {{#if noteCount}}
+                                            <span class="card-note-badge" title="{{noteCount}} Party Note(s)">
+                                                <i class="fas fa-sticky-note"></i> {{noteCount}}
+                                            </span>
+                                        {{/if}}
+                                    </div>
+                                    <div class="card-content">
+                                        <div class="card-header">
+                                            <h3 class="card-title" title="{{name}}">{{name}}</h3>
+                                            <div class="card-meta"><span class="aff-badge {{affClass}}">{{affiliation}}</span></div>
+                                        </div>
+                                        <div class="card-body"><p class="card-blurb">{{blurb}}</p></div>
+                                    </div>
+                                </div>
+                            {{/each}}
+                        </div>
+                        {{/if}}
+
+                        {{#if locationCards.length}}
+                        <div class="facilities-block">
+                            <h4 class="facilities-header"><i class="fas fa-map-marked-alt"></i> Facilities</h4>
+                            <div class="cards-flex-row">
+                                {{#each locationCards}}
+                                    <div class="dossier-card {{statusClass}} {{affClass}} {{#if isEphemeral}}ephemeral{{/if}}"
+                                         data-id="{{id}}"
+                                         data-search="{{searchBlob}}"
+                                         data-status="{{status}}"
+                                         data-aff="{{affClass}}"
+                                         data-location="true"
+                                         style="border-top: 3px solid {{../color}};">
+                                        <div class="card-image">
+                                            <img src="{{img}}" title="View Portrait" />
+                                            {{#if mystifyBannerText}}
+                                                <div class="gm-mystify-banner {{mystifyBannerClass}}">{{mystifyBannerText}}</div>
+                                            {{/if}}
+                                            {{#if onScene}}
+                                                <button type="button" class="card-widget-btn find-on-scene-btn" data-id="{{id}}" title="Pan camera to token on active scene">
+                                                    <i class="fas fa-crosshairs"></i> Scene
+                                                </button>
+                                            {{/if}}
+                                            {{#if noteCount}}
+                                                <span class="card-note-badge" title="{{noteCount}} Party Note(s)">
+                                                    <i class="fas fa-sticky-note"></i> {{noteCount}}
+                                                </span>
+                                            {{/if}}
+                                        </div>
+                                        <div class="card-content">
+                                            <div class="card-header">
+                                                <h3 class="card-title" title="{{name}}">{{name}}</h3>
+                                                <div class="card-meta"><span class="aff-badge {{affClass}}">{{affiliation}}</span></div>
+                                            </div>
+                                            <div class="card-body"><p class="card-blurb">{{blurb}}</p></div>
+                                        </div>
+                                    </div>
+                                {{/each}}
+                            </div>
+                        </div>
+                        {{/if}}
+                    {{/if}}
+                </div>
+            </div>
+        {{/each}}
+    </div>
+</div>

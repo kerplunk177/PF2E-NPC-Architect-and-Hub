@@ -1,0 +1,430 @@
+<div class="architect-workbench">
+    <form autocomplete="off" class="architect-dossier-form">
+
+        <!-- TOP HEADER -->
+        <header class="wb-header">
+            <img src="{{actor.img}}" title="{{actor.name}}" class="wb-portrait" />
+            <div class="wb-identity">
+                <h1>{{actor.name}}</h1>
+                <div class="wb-submeta">
+                    <span class="wb-badge level-badge">Level {{actorLevel}}</span>
+                    <span class="wb-badge role-badge">{{currentRoleLabel}}</span>
+                    <span class="wb-badge faction-badge">{{faction}}</span>
+                </div>
+            </div>
+            <label class="wb-track-switch" title="Show this entity in the Campaign Dossier">
+                <input type="checkbox" name="tracked" {{checked tracked}}>
+                <span><i class="fas fa-eye"></i> Track in Hub</span>
+            </label>
+        </header>
+
+        <!-- NATIVE V2 TAB BAR -->
+        <nav class="architect-nav">
+            <a class="item {{#if (eq activeTab "dossier")}}active{{/if}}" data-tab="dossier">
+                <i class="fas fa-id-card"></i> Dossier
+            </a>
+            <a class="item {{#if (eq activeTab "scaling")}}active{{/if}}" data-tab="scaling">
+                <i class="fas fa-sliders-h"></i> Scaling Forge
+            </a>
+            <a class="item {{#if (eq activeTab "builder")}}active{{/if}}" data-tab="builder">
+                <i class="fas fa-hammer"></i> Class Builder
+            </a>
+            <a class="item {{#if (eq activeTab "connections")}}active{{/if}}" data-tab="connections">
+                <i class="fas fa-project-diagram"></i> Connections
+            </a>
+        </nav>
+
+        <!-- TAB CONTENT BODY -->
+        <section class="architect-body">
+
+            <!-- ==================== TAB 1: DOSSIER ==================== -->
+            <div class="tab {{#if (eq activeTab "dossier")}}active{{/if}}" data-tab="dossier">
+                <div class="wb-card">
+                    <div class="wb-grid-3">
+                        <div class="wb-field">
+                            <label>Status</label>
+                            <select name="status">
+                                {{selectOptions data.statusOptions selected=data.currentStatus}}
+                            </select>
+                        </div>
+                        <div class="wb-field">
+                            <label>Party Affiliation</label>
+                            <select name="affiliation">
+                                {{selectOptions affiliations selected=affiliationStatus}}
+                            </select>
+                        </div>
+                        <div class="wb-field">
+                            <label>Campaign Arc</label>
+                            <input type="text" name="campaign" value="{{campaign}}" placeholder="e.g. Global, Zenith Station...">
+                        </div>
+                    </div>
+
+                    <div class="wb-grid-faction">
+                        <div class="wb-field">
+                            <label>Faction / Organization</label>
+                            <select name="faction">
+                                {{#each availableFactions}}
+                                    <option value="{{this}}" {{#if (eq this ../faction)}}selected{{/if}}>{{this}}</option>
+                                {{/each}}
+                            </select>
+                        </div>
+                        <div class="wb-field">
+                            <label>{{rankLabel}}</label>
+                            {{#if hasRanks}}
+                                <select name="factionRank">
+                                    <option value="">-- Unassigned --</option>
+                                    {{#each availableRanks}}
+                                        <option value="{{this}}" {{#if (eq this ../factionRank)}}selected{{/if}}>{{this}}</option>
+                                    {{/each}}
+                                </select>
+                            {{else}}
+                                <input type="text" value="No tiers defined in Faction Manager" disabled class="wb-disabled-note">
+                            {{/if}}
+                        </div>
+                        <div class="wb-field wb-field-toggle">
+                            <label>Entity Type</label>
+                            <label class="wb-inline-check">
+                                <input type="checkbox" name="isLocation" {{#if isLocation}}checked{{/if}}>
+                                <i class="fas fa-map-marker-alt"></i> Treat as Location
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wb-grid-2">
+                    <div class="wb-card">
+                        <h3 class="wb-section-title"><i class="fas fa-book-open"></i> Public Knowledge</h3>
+                        <p class="wb-hint">Displayed on Dossier cards &amp; Public Sheets. Supports Foundry links &amp; enrichers.</p>
+                        <textarea name="bioPublic" rows="8" placeholder="Known history, reputation, appearance...">{{bioPublic}}</textarea>
+                    </div>
+                    <div class="wb-card wb-card-secret">
+                        <h3 class="wb-section-title secret"><i class="fas fa-user-secret"></i> GM Secrets</h3>
+                        <p class="wb-hint">Private GM notes. Never exposed to player views.</p>
+                        <textarea name="bioSecret" rows="8" placeholder="Hidden motives, plot hooks, true loyalties...">{{bioSecret}}</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 2: SCALING FORGE ==================== -->
+            <div class="tab scaling-panel {{#if (eq activeTab "scaling")}}active{{/if}}" data-tab="scaling">
+                <div class="wb-card">
+                    <div class="wb-grid-scaling-top">
+                        <div class="wb-field">
+                            <div class="wb-label-row">
+                                <label>Combat Role / Custom Class</label>
+                                <a class="open-directory-btn" title="View & edit all preset and custom archetypes"><i class="fas fa-table"></i> View Breakdown</a>
+                            </div>
+                            <select id="scale-role-select">
+                                {{selectOptions roles selected=currentRole}}
+                            </select>
+                        </div>
+
+                        <div class="wb-field">
+                            <label>Base Target Level</label>
+                            <div class="wb-stepper">
+                                <button type="button" class="level-step-btn" data-step="-1" title="Decrease Level"><i class="fas fa-minus"></i></button>
+                                <input type="number" id="scale-level-input" value="{{targetLevel}}" min="-1" max="24">
+                                <button type="button" class="level-step-btn" data-step="1" title="Increase Level"><i class="fas fa-plus"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="wb-field">
+                            <label>Template Adjustment</label>
+                            <div class="wb-segmented">
+                                <button type="button" class="adj-seg-btn {{#if (eq adjustment "weak")}}active{{/if}}" data-adj="weak">Weak</button>
+                                <button type="button" class="adj-seg-btn {{#if (eq adjustment "normal")}}active{{/if}}" data-adj="normal">Normal</button>
+                                <button type="button" class="adj-seg-btn {{#if (eq adjustment "elite")}}active{{/if}}" data-adj="elite">Elite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIVE STAT DELTA PREVIEW -->
+                <div class="wb-card wb-preview-card">
+                    <div class="wb-preview-header">
+                        <h3 class="wb-section-title"><i class="fas fa-chart-bar"></i> Live Scaling Preview</h3>
+                        <div id="scale-preview-meta" class="wb-preview-meta"></div>
+                    </div>
+                    <div id="scale-preview-grid" class="stat-preview-grid"></div>
+                </div>
+
+                <!-- PER-STRIKE CALIBRATION -->
+                <div class="wb-card wb-strikes-card">
+                    <div class="wb-preview-header">
+                        <h3 class="wb-section-title"><i class="fas fa-khanda"></i> Strike Calibration</h3>
+                        <div class="wb-strikes-tools">
+                            <span class="wb-hint" style="margin:0;">Left-click pill: Up &bull; Right-click: Down</span>
+                            <button type="button" class="reset-strikes-btn arch-btn secondary mini" style="display:none;" title="Reset all strikes back to chassis default">
+                                <i class="fas fa-undo"></i> Reset Strikes
+                            </button>
+                        </div>
+                    </div>
+                    <div id="scale-strikes-list" class="strikes-calib-list"></div>
+                </div>
+
+                <!-- ACTION BAR -->
+                <div class="wb-action-bar">
+                    <button type="button" class="quick-forge-btn arch-btn secondary">
+                        <i class="fas fa-hammer"></i> Quick Forge Strike
+                    </button>
+                    <button type="button" class="apply-scaling-btn arch-btn primary">
+                        <i class="fas fa-bolt"></i> Apply Scaling Math to {{actor.name}}
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 3: CLASS BUILDER & DIRECTORY ==================== -->
+            <div class="tab builder-panel {{#if (eq activeTab "builder")}}active{{/if}}" data-tab="builder">
+                <div class="wb-card wb-builder-toolbar">
+                    <button type="button" class="back-to-directory-btn arch-btn secondary" style="display: none;" title="Return to Archetype Directory & Preset Editor">
+                        <i class="fas fa-arrow-left"></i> Directory
+                    </button>
+                    <select id="archetype-select" style="flex: 1;">
+                        <option value="">-- Archetype Directory &amp; Presets --</option>
+                        {{#each savedArchetypes}}
+                            <option value="{{id}}" {{#if (eq id ../editingArchetypeId)}}selected{{/if}}>{{name}}</option>
+                        {{/each}}
+                        <option value="new">+ Create New Custom Class</option>
+                    </select>
+                    <button type="button" class="new-archetype-btn arch-btn secondary" title="Create New Class">
+                        <i class="fas fa-plus"></i> New
+                    </button>
+                    <button type="button" class="save-archetype-btn arch-btn success" title="Save Custom Class">
+                        <i class="fas fa-save"></i> Save
+                    </button>
+                    <button type="button" class="export-archetypes-btn arch-btn secondary icon-only" title="Export JSON">
+                        <i class="fas fa-file-export"></i>
+                    </button>
+                    <button type="button" class="import-archetypes-btn arch-btn secondary icon-only" title="Import JSON">
+                        <i class="fas fa-file-import"></i>
+                    </button>
+                    <input type="file" class="import-archetypes-input" accept=".json" style="display: none;">
+                    <button type="button" class="delete-archetype-btn arch-btn danger icon-only" title="Delete Selected Class">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+
+                <!-- ARCHETYPE DIRECTORY & EDITABLE PRESETS -->
+                <div id="builder-directory" class="wb-directory">
+
+                    <!-- BUILT-IN PRESETS MATRIX -->
+                    <div class="wb-card">
+                        <div class="wb-preview-header">
+                            <div>
+                                <h3 class="wb-section-title"><i class="fas fa-shield-alt"></i> Built-In Role Presets</h3>
+                                <p class="wb-hint" style="margin:3px 0 0 0;">Click any tier pill to customize a preset for this world (Left-click: Up, Right-click: Down). Edits auto-save.</p>
+                            </div>
+                            <div class="legend-pills">
+                                <span class="mini-tier tier-ter">TER</span>
+                                <span class="mini-tier tier-low">LOW</span>
+                                <span class="mini-tier tier-mod">MOD</span>
+                                <span class="mini-tier tier-high">HIGH</span>
+                                <span class="mini-tier tier-ext">EXT</span>
+                            </div>
+                        </div>
+
+                        <div class="dir-table">
+                            <div class="dir-header">
+                                <span class="dir-col-name">Preset</span>
+                                <span class="dir-col-stat">HP</span>
+                                <span class="dir-col-stat">AC</span>
+                                <span class="dir-col-stat">Fort</span>
+                                <span class="dir-col-stat">Ref</span>
+                                <span class="dir-col-stat">Will</span>
+                                <span class="dir-col-stat">Per</span>
+                                <span class="dir-col-stat">Atk</span>
+                                <span class="dir-col-stat">Dmg</span>
+                                <span class="dir-col-actions">Actions</span>
+                            </div>
+                            {{#each presetBreakdown}}
+                            <div class="dir-item" data-role="{{this.key}}">
+                                <div class="dir-row">
+                                    <div class="dir-col-name dir-expand-trigger" data-role="{{this.key}}" title="Click to expand full level-by-level numbers">
+                                        <div class="dir-title-line">
+                                            <i class="fas fa-chevron-right dir-chevron"></i>
+                                            <strong>{{this.label}}</strong>
+                                            <span class="preset-mod-badge" style="{{#unless this.isModified}}display:none;{{/unless}}">Edited</span>
+                                        </div>
+                                        <span class="dir-desc">{{this.desc}}</span>
+                                    </div>
+                                    {{#each this.stats}}
+                                    <div class="dir-col-stat">
+                                        <button type="button" class="tier-pill preset-tier-pill tier-{{this.tier}}" data-preset="{{../key}}" data-stat="{{this.key}}" data-tier="{{this.tier}}" title="{{this.label}} - Left-click: Up | Right-click: Down">{{this.tierLabel}}</button>
+                                    </div>
+                                    {{/each}}
+                                    <div class="dir-col-actions">
+                                        <button type="button" class="use-archetype-btn arch-btn primary mini icon-only" data-role="{{this.key}}" title="Load in Scaling Forge"><i class="fas fa-bolt"></i></button>
+                                        <button type="button" class="clone-preset-btn arch-btn secondary mini icon-only" data-preset="{{this.key}}" title="Clone into a 20-level Custom Class"><i class="fas fa-copy"></i></button>
+                                        <button type="button" class="reset-preset-btn arch-btn danger mini icon-only" data-preset="{{this.key}}" style="{{#unless this.isModified}}display:none;{{/unless}}" title="Reset to GM Core defaults"><i class="fas fa-undo"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dir-expand-drawer" data-role="{{this.key}}" style="display: none;"></div>
+                            </div>
+                            {{/each}}
+                        </div>
+                    </div>
+
+                    <!-- CUSTOM ARCHETYPES BREAKDOWN -->
+                    <div class="wb-card">
+                        <div class="wb-preview-header">
+                            <div>
+                                <h3 class="wb-section-title"><i class="fas fa-book"></i> Custom Archetypes</h3>
+                                <p class="wb-hint" style="margin:3px 0 0 0;">Shows Level 1 baseline tiers (* indicates a tier changes at higher levels).</p>
+                            </div>
+                            <button type="button" class="new-archetype-btn arch-btn primary mini">
+                                <i class="fas fa-plus"></i> New Custom Class
+                            </button>
+                        </div>
+
+                        {{#if hasCustomClasses}}
+                        <div class="dir-table">
+                            <div class="dir-header">
+                                <span class="dir-col-name">Custom Class</span>
+                                <span class="dir-col-stat">HP</span>
+                                <span class="dir-col-stat">AC</span>
+                                <span class="dir-col-stat">Fort</span>
+                                <span class="dir-col-stat">Ref</span>
+                                <span class="dir-col-stat">Will</span>
+                                <span class="dir-col-stat">Per</span>
+                                <span class="dir-col-stat">Atk</span>
+                                <span class="dir-col-stat">Dmg</span>
+                                <span class="dir-col-actions">Actions</span>
+                            </div>
+                            {{#each customBreakdown}}
+                            <div class="dir-item" data-role="{{this.id}}">
+                                <div class="dir-row">
+                                    <div class="dir-col-name dir-expand-trigger" data-role="{{this.id}}" title="Click to expand full 1-20 numeric progression">
+                                        <div class="dir-title-line">
+                                            <i class="fas fa-chevron-right dir-chevron"></i>
+                                            <strong>{{this.name}}</strong>
+                                            {{#if this.isCaster}}<span class="dir-caster-badge">{{this.tradition}}</span>{{/if}}
+                                        </div>
+                                        <span class="dir-desc">
+                                            {{this.itemCount}} feature{{#unless (eq this.itemCount 1)}}s{{/unless}}/spell{{#unless (eq this.itemCount 1)}}s{{/unless}}{{#if this.skillsSummary}} &bull; Skills: {{this.skillsSummary}}{{/if}}
+                                        </span>
+                                    </div>
+                                    {{#each this.stats}}
+                                    <div class="dir-col-stat">
+                                        <span class="mini-tier tier-{{this.tier}}" title="{{this.label}}{{#if this.varies}} (varies by level){{/if}}">{{this.tierLabel}}{{#if this.varies}}*{{/if}}</span>
+                                    </div>
+                                    {{/each}}
+                                    <div class="dir-col-actions">
+                                        <button type="button" class="use-archetype-btn arch-btn primary mini icon-only" data-role="{{this.id}}" title="Load in Scaling Forge"><i class="fas fa-bolt"></i></button>
+                                        <button type="button" class="edit-custom-btn arch-btn secondary mini icon-only" data-id="{{this.id}}" title="Edit 20-level Progression"><i class="fas fa-pen"></i></button>
+                                        <button type="button" class="delete-custom-card-btn arch-btn danger mini icon-only" data-id="{{this.id}}" title="Delete Custom Class"><i class="fas fa-trash"></i></button>
+                                    </div>
+                                </div>
+                                <div class="dir-expand-drawer" data-role="{{this.id}}" style="display: none;"></div>
+                            </div>
+                            {{/each}}
+                        </div>
+                        {{else}}
+                        <div class="wb-empty-state" style="padding: 26px 16px;">
+                            <p style="margin:0;">No custom classes created yet. Click <strong>New Custom Class</strong> or clone any preset above to get started.</p>
+                        </div>
+                        {{/if}}
+                    </div>
+
+                </div>
+
+                <div id="builder-editor" style="display: none;">
+                    <div class="wb-card wb-builder-meta">
+                        <div class="wb-field" style="flex: 1.5;">
+                            <label>Class Name</label>
+                            <input type="text" id="arch-name" placeholder="e.g. Void Technomancer, Syndicate Enforcer">
+                        </div>
+                        <div class="wb-field" style="flex: 1;">
+                            <label>Spellcasting</label>
+                            <div class="wb-caster-row">
+                                <label class="wb-inline-check">
+                                    <input type="checkbox" id="arch-iscaster"> Spellcaster
+                                </label>
+                                <select id="arch-tradition" style="display: none;">
+                                    <option value="arcane">Arcane</option>
+                                    <option value="divine">Divine</option>
+                                    <option value="occult">Occult</option>
+                                    <option value="primal">Primal</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="wb-field" style="flex: 2;">
+                            <label>Quick-Seed All 20 Levels from Preset</label>
+                            <div class="wb-seed-bar">
+                                <button type="button" class="seed-preset-btn" data-preset="soldier">Soldier</button>
+                                <button type="button" class="seed-preset-btn" data-preset="brute">Brute</button>
+                                <button type="button" class="seed-preset-btn" data-preset="skirmisher">Skirmisher</button>
+                                <button type="button" class="seed-preset-btn" data-preset="caster">Caster</button>
+                                <button type="button" class="seed-preset-btn" data-preset="boss">Boss</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wb-tier-legend">
+                        <span><strong>Click any stat pill:</strong> Left-Click cycles up, Right-Click cycles down</span>
+                        <div class="legend-pills">
+                            <span class="mini-tier tier-ter">TER</span>
+                            <span class="mini-tier tier-low">LOW</span>
+                            <span class="mini-tier tier-mod">MOD</span>
+                            <span class="mini-tier tier-high">HIGH</span>
+                            <span class="mini-tier tier-ext">EXT</span>
+                        </div>
+                    </div>
+
+                    <div class="wb-grid-shell">
+                        <div class="builder-grid-header">
+                            <span class="col-lvl">Lvl</span>
+                            <span class="col-pill">HP</span>
+                            <span class="col-pill">AC</span>
+                            <span class="col-pill">Fort</span>
+                            <span class="col-pill">Ref</span>
+                            <span class="col-pill">Will</span>
+                            <span class="col-pill">Per</span>
+                            <span class="col-pill">Atk</span>
+                            <span class="col-pill">Dmg</span>
+                            <span class="col-copy" title="Copy row tiers downward"><i class="fas fa-angle-double-down"></i></span>
+                            <span class="col-skill">Train Skills</span>
+                            <span class="col-drop">Features &amp; Spells (Drag &amp; Drop)</span>
+                        </div>
+                        <div class="level-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 4: CONNECTIONS ==================== -->
+            <div class="tab {{#if (eq activeTab "connections")}}active{{/if}}" data-tab="connections">
+                <div class="wb-card">
+                    <div class="wb-connections-header">
+                        <div>
+                            <h3 class="wb-section-title"><i class="fas fa-project-diagram"></i> Relationship Tracker</h3>
+                            <p class="wb-hint">Link this NPC to PCs or tracked Hub entities. Toggle <strong>2-Way</strong> for independent mutual links, or leave unchecked for 1-Way links.</p>
+                        </div>
+                        <button type="button" class="add-connection-btn arch-btn primary">
+                            <i class="fas fa-plus"></i> Add Connection
+                        </button>
+                    </div>
+
+                    <div id="connections-list">
+                        {{#each connections}}
+                        <div class="connection-row">
+                            <select class="conn-id">
+                                {{selectOptions ../availableActors selected=this.id}}
+                            </select>
+                            <input type="text" class="conn-label" value="{{this.label}}" placeholder="e.g. Brother, Sworn Rival">
+                            <label class="conn-pill-toggle" title="Sync a reciprocal connection onto the target's sheet">
+                                <input type="checkbox" class="conn-mutual" {{#if this.mutual}}checked{{/if}}>
+                                <i class="fas fa-exchange-alt"></i> 2-Way
+                            </label>
+                            <label class="conn-pill-toggle" title="Hide this connection from players">
+                                <input type="checkbox" class="conn-secret" {{#if this.secret}}checked{{/if}}>
+                                <i class="fas fa-user-secret"></i> Secret
+                            </label>
+                            <button type="button" class="remove-connection-btn arch-btn danger icon-only"><i class="fas fa-trash"></i></button>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </form>
+</div>

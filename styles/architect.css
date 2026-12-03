@@ -1,66 +1,17 @@
-.pf2e-npc-architect.npc-architect {
+/* ==========================================================================
+   LEGACY & SHARED DOSSIER / PUBLIC SHEET STYLES
+   ========================================================================== */
+   .pf2e-npc-architect.npc-architect {
     background: url("../../../ui/parchment.jpg") repeat;
     color: #191813;
     font-family: "Signika", sans-serif;
 }
 
 .pf2e-npc-architect.npc-architect .window-content {
-    overflow-y: auto; 
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     height: 100%;
-}
-
-.pf2e-npc-architect .architect-header {
-    background: rgba(0, 0, 0, 0.1);
-    padding: 10px;
-    border-bottom: 2px solid #4b4a44;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.pf2e-npc-architect .architect-header img {
-    border: 2px solid #4b4a44;
-    border-radius: 5px;
-    background: #000;
-}
-
-.pf2e-npc-architect .architect-header h1 {
-    border: none;
-    margin: 0;
-    flex-grow: 1;
-}
-
-.pf2e-npc-architect .architect-nav {
-    display: flex;
-    background: rgba(0, 0, 0, 0.05);
-    border-bottom: 1px solid #7a7971;
-}
-
-.pf2e-npc-architect .architect-nav a.item {
-    padding: 10px 20px;
-    cursor: pointer;
-    font-weight: bold;
-    color: #4b4a44;
-    border-right: 1px solid #7a7971;
-}
-
-.pf2e-npc-architect .architect-nav a.item:hover {
-    background: rgba(0, 0, 0, 0.1);
-    text-shadow: 0 0 5px white;
-}
-
-.pf2e-npc-architect .architect-nav a.item.active {
-    background: rgba(0, 0, 0, 0.2);
-    color: #000;
-    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
-}
-
-.pf2e-npc-architect .architect-body {
-    padding: 15px;
-    flex-grow: 1;
-    overflow-y: auto; 
 }
 
 .pf2e-npc-architect .grid-2col {
@@ -69,23 +20,11 @@
     gap: 10px;
 }
 
-.pf2e-npc-architect .stat-box {
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid #7a7971;
-    padding: 10px;
-    border-radius: 4px;
-}
-
-.pf2e-npc-architect input[type="range"].affiliation-slider {
-    width: 100%;
-    accent-color: #4b4a44; 
-}
-
-.pf2e-npc-architect .aff-badge.allied { color: #2e8b57; background: #e0f8e0; border: 1px solid #2e8b57; } 
-.pf2e-npc-architect .aff-badge.friendly { color: #4682b4; background: #e6f2ff; border: 1px solid #4682b4; } 
-.pf2e-npc-architect .aff-badge.neutral { color: #555; background: #eee; border: 1px solid #ccc; }
-.pf2e-npc-architect .aff-badge.dislike { color: #d2691e; background: #ffe6cc; border: 1px solid #d2691e; } 
-.pf2e-npc-architect .aff-badge.enemy { color: #8b0000; background: #ffcccc; border: 1px solid #8b0000; } 
+.pf2e-npc-architect .aff-badge.allied   { color: #2e8b57; background: #e0f8e0; border: 1px solid #2e8b57; }
+.pf2e-npc-architect .aff-badge.friendly { color: #4682b4; background: #e6f2ff; border: 1px solid #4682b4; }
+.pf2e-npc-architect .aff-badge.neutral  { color: #555;    background: #eee;    border: 1px solid #ccc; }
+.pf2e-npc-architect .aff-badge.dislike  { color: #d2691e; background: #ffe6cc; border: 1px solid #d2691e; }
+.pf2e-npc-architect .aff-badge.enemy    { color: #8b0000; background: #ffcccc; border: 1px solid #8b0000; }
 
 .pf2e-npc-architect .aff-badge {
     padding: 2px 6px;
@@ -110,38 +49,38 @@
     flex: 1;
     display: flex;
     gap: 20px;
-    overflow: hidden; 
+    overflow: hidden;
     height: 100%;
 }
 
 .pf2e-npc-architect .sheet-sidebar {
-    flex: 0 0 240px; 
+    flex: 0 0 240px;
     display: flex;
     flex-direction: column;
     align-items: center;
     border-right: 2px solid #5a5954;
     padding-right: 20px;
-    overflow-y: auto; 
+    overflow-y: auto;
 }
 
 .pf2e-npc-architect .sheet-main {
     flex: 1;
     display: flex;
     flex-direction: column;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
 .pf2e-npc-architect .party-notes-wrapper {
-    flex: 1; 
+    flex: 1;
     display: flex;
     flex-direction: column;
-    min-height: 200px; 
-    overflow: hidden; 
+    min-height: 200px;
+    overflow: hidden;
 }
 
 .pf2e-npc-architect .notes-feed {
-    flex: 1; 
-    overflow-y: auto; 
+    flex: 1;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -151,21 +90,21 @@
     scrollbar-color: #5a5954 rgba(0,0,0,0.1);
 }
 
-/* Deceased: Completely grayed out and slightly faded */
 .pf2e-npc-architect .status-deceased {
     filter: grayscale(100%) contrast(1.1) !important;
     opacity: 0.6 !important;
 }
 
-/* Missing: Washed out or sepia toned to indicate uncertainty */
 .pf2e-npc-architect .status-missing {
     filter: sepia(60%) hue-rotate(180deg) !important;
     opacity: 0.8 !important;
 }
-.pf2e-npc-architect input[type="text"], 
-.pf2e-npc-architect input[type="number"], 
-.pf2e-npc-architect select, 
-.pf2e-npc-architect .tile-input {
+
+/* Preserve light input styling for legacy dialogs / sheets outside the Obsidian Workbench & V2 Dialogs */
+.pf2e-npc-architect:not(.architect-workbench-app):not(.architect-v2-dialog) input[type="text"],
+.pf2e-npc-architect:not(.architect-workbench-app):not(.architect-v2-dialog) input[type="number"],
+.pf2e-npc-architect:not(.architect-workbench-app):not(.architect-v2-dialog) select,
+.pf2e-npc-architect:not(.architect-workbench-app):not(.architect-v2-dialog) .tile-input {
     background: #f4f4f2 !important;
     color: #111111 !important;
     border: 1px solid #4b4a44;
@@ -173,8 +112,1479 @@
     print-color-adjust: exact;
 }
 
-.pf2e-npc-architect [data-darkreader-inline-bgcolor], 
-.pf2e-npc-architect [data-darkreader-inline-color] {
-    background-color: #f4f4f2 !important;
-    color: #111111 !important;
+/* ==========================================================================
+   OBSIDIAN ARCHITECT WORKBENCH (Phase 1)
+   ========================================================================== */
+.pf2e-npc-architect.architect-workbench-app .window-content {
+    padding: 0;
+    background: #141413;
+    color: #e6e4df;
+    overflow: hidden;
 }
+
+.pf2e-npc-architect .architect-workbench {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #191817 0%, #121211 100%);
+    color: #e6e4df;
+    font-family: "Signika", sans-serif;
+}
+
+.pf2e-npc-architect .architect-workbench .architect-dossier-form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.pf2e-npc-architect .architect-workbench .wb-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: rgba(0, 0, 0, 0.38);
+    border-bottom: 1px solid #2e2d2a;
+    flex: 0 0 auto;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-portrait {
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid #4a4842;
+    background: #0a0a0a;
+    flex: 0 0 56px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-identity h1 {
+    margin: 0 0 6px 0;
+    border: none;
+    font-family: "Modesto Condensed", "Palatino Linotype", serif;
+    font-size: 1.85em;
+    letter-spacing: 0.8px;
+    color: #f4f2ec;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-submeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-badge {
+    font-size: 0.76em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid #353430;
+    color: #c8c5bc;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-badge.level-badge {
+    background: rgba(212, 163, 74, 0.14);
+    border-color: rgba(212, 163, 74, 0.45);
+    color: #f0ca7d;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-track-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #3a3934;
+    color: #e0ded8;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-track-switch:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #6b685e;
+}
+
+/* Tabs */
+.pf2e-npc-architect .architect-workbench .architect-nav {
+    display: flex;
+    gap: 4px;
+    padding: 0 18px;
+    background: rgba(0, 0, 0, 0.22);
+    border-bottom: 1px solid #2e2d2a;
+    flex: 0 0 auto;
+}
+
+.pf2e-npc-architect .architect-workbench .architect-nav a.item {
+    padding: 10px 16px;
+    font-size: 0.88em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #8f8c84;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench .architect-nav a.item:hover {
+    color: #e6e4df;
+    background: rgba(255, 255, 255, 0.03);
+    text-shadow: none;
+}
+
+.pf2e-npc-architect .architect-workbench .architect-nav a.item.active {
+    color: #f0ca7d;
+    border-bottom-color: #d4a34a;
+    background: rgba(212, 163, 74, 0.07);
+    box-shadow: none;
+}
+
+/* Body & Tab Panes */
+.pf2e-npc-architect .architect-workbench .architect-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #44433e #141413;
+}
+
+.pf2e-npc-architect .architect-workbench .tab {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pf2e-npc-architect .architect-workbench .tab.active {
+    display: flex;
+}
+
+/* Cards & Grids */
+.pf2e-npc-architect .architect-workbench .wb-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #2c2b28;
+    border-radius: 6px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-card-secret {
+    background: rgba(170, 56, 56, 0.06);
+    border-color: rgba(170, 68, 68, 0.35);
+}
+
+.pf2e-npc-architect .architect-workbench .wb-section-title {
+    margin: 0;
+    font-size: 0.95em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #e6e4df;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-section-title.secret {
+    color: #f28b8b;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-hint {
+    margin: -6px 0 2px 0;
+    font-size: 0.8em;
+    color: #8f8c84;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-grid-faction {
+    display: grid;
+    grid-template-columns: 1.4fr 1.2fr 0.9fr;
+    gap: 12px;
+    align-items: end;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-grid-scaling-top {
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr 1.2fr;
+    gap: 14px;
+    align-items: end;
+}
+
+/* Dark Obsidian Form Inputs */
+.pf2e-npc-architect .architect-workbench .wb-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-field > label {
+    font-size: 0.74em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #9e9b93;
+}
+
+.pf2e-npc-architect .architect-workbench input[type="text"],
+.pf2e-npc-architect .architect-workbench input[type="number"],
+.pf2e-npc-architect .architect-workbench select,
+.pf2e-npc-architect .architect-workbench textarea {
+    background: #10100f !important;
+    color: #eceae4 !important;
+    border: 1px solid #383732 !important;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 0.92em;
+    box-sizing: border-box;
+    width: 100%;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench input[type="text"],
+.pf2e-npc-architect .architect-workbench input[type="number"],
+.pf2e-npc-architect .architect-workbench select {
+    height: 34px;
+}
+
+.pf2e-npc-architect .architect-workbench textarea {
+    resize: vertical;
+    line-height: 1.45;
+}
+
+.pf2e-npc-architect .architect-workbench input:focus,
+.pf2e-npc-architect .architect-workbench select:focus,
+.pf2e-npc-architect .architect-workbench textarea:focus {
+    outline: none;
+    border-color: #d4a34a !important;
+    box-shadow: 0 0 0 2px rgba(212, 163, 74, 0.18);
+}
+
+.pf2e-npc-architect .architect-workbench select option {
+    background: #1a1918 !important;
+    color: #eceae4 !important;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-disabled-note {
+    opacity: 0.55;
+    font-style: italic;
+    cursor: not-allowed;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-inline-check {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-radius: 4px;
+    background: #10100f;
+    border: 1px solid #383732;
+    color: #e6e4df;
+    font-size: 0.88em;
+    font-weight: 600;
+    cursor: pointer;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.pf2e-npc-architect .architect-workbench input[type="checkbox"] {
+    accent-color: #d4a34a;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Buttons */
+.pf2e-npc-architect .architect-workbench .arch-btn {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.86em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid #44423c;
+    background: rgba(255, 255, 255, 0.07);
+    color: #eceae4;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    width: auto;
+    white-space: nowrap;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: #6b685e;
+    box-shadow: none;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.primary {
+    background: rgba(212, 163, 74, 0.22);
+    border-color: #d4a34a;
+    color: #ffe3a8;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.primary:hover {
+    background: rgba(212, 163, 74, 0.34);
+    color: #fff;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.success {
+    background: rgba(68, 170, 96, 0.2);
+    border-color: #44aa60;
+    color: #b5f5c6;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.success:hover {
+    background: rgba(68, 170, 96, 0.34);
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.danger {
+    background: rgba(190, 62, 62, 0.18);
+    border-color: #aa4444;
+    color: #ffaaaa;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.danger:hover {
+    background: rgba(190, 62, 62, 0.35);
+    color: #fff;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.icon-only {
+    width: 34px;
+    padding: 0;
+    flex: 0 0 34px;
+}
+
+/* Scaling Controls: Stepper & Segmented Control */
+.pf2e-npc-architect .architect-workbench .wb-stepper {
+    display: flex;
+    align-items: center;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-stepper .level-step-btn {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    background: #22211e;
+    border: 1px solid #383732;
+    color: #e6e4df;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-stepper .level-step-btn:first-child {
+    border-radius: 4px 0 0 4px;
+    border-right: none;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-stepper .level-step-btn:last-child {
+    border-radius: 0 4px 4px 0;
+    border-left: none;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-stepper .level-step-btn:hover {
+    background: #302e2a;
+    color: #f0ca7d;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-stepper input {
+    border-radius: 0;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1em;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-segmented {
+    display: flex;
+    background: #10100f;
+    border: 1px solid #383732;
+    border-radius: 4px;
+    padding: 2px;
+    height: 34px;
+    box-sizing: border-box;
+    gap: 2px;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-seg-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    color: #9e9b93;
+    font-size: 0.82em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    padding: 0 6px;
+    transition: all 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-seg-btn:hover {
+    color: #eceae4;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.pf2e-npc-architect .architect-workbench .adj-seg-btn.active {
+    background: #2f2d28;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px #5c5950;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-seg-btn[data-adj="weak"].active {
+    background: rgba(116, 185, 255, 0.22);
+    color: #a8d4ff;
+    box-shadow: inset 0 0 0 1px #4a90d9;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-seg-btn[data-adj="elite"].active {
+    background: rgba(255, 71, 87, 0.22);
+    color: #ff99a4;
+    box-shadow: inset 0 0 0 1px #ff4757;
+}
+
+/* Live Scaling Preview Grid */
+.pf2e-npc-architect .architect-workbench .wb-preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid #2c2b28;
+    padding-bottom: 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-preview-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.84em;
+    color: #bbb8b0;
+}
+
+.pf2e-npc-architect .architect-workbench .preview-meta-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pf2e-npc-architect .architect-workbench .preview-meta-right {
+    color: #8f8c84;
+    font-size: 0.92em;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-pill {
+    font-size: 0.78em;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+}
+
+.pf2e-npc-architect .architect-workbench .adj-pill.elite  { background: rgba(255, 71, 87, 0.2);  color: #ff8c96; border: 1px solid rgba(255, 71, 87, 0.5); }
+.pf2e-npc-architect .architect-workbench .adj-pill.weak   { background: rgba(116, 185, 255, 0.2); color: #99ccff; border: 1px solid rgba(116, 185, 255, 0.5); }
+.pf2e-npc-architect .architect-workbench .adj-pill.normal { background: rgba(255, 255, 255, 0.06); color: #aaa;   border: 1px solid #3a3934; }
+
+.pf2e-npc-architect .architect-workbench .stat-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-preview-card {
+    background: #121211;
+    border: 1px solid #2b2a27;
+    border-radius: 5px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-preview-label {
+    font-size: 0.76em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #9e9b93;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-preview-values {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15em;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-old {
+    color: #77746d;
+    font-size: 0.88em;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-arrow {
+    font-size: 0.7em;
+    color: #55534d;
+}
+
+.pf2e-npc-architect .architect-workbench .stat-new {
+    font-weight: 800;
+    color: #f4f2ec;
+}
+
+.pf2e-npc-architect .architect-workbench .delta-badge {
+    margin-left: auto;
+    font-size: 0.68em;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.pf2e-npc-architect .architect-workbench .delta-badge.up      { background: rgba(68, 170, 96, 0.2);  color: #7ce89a; }
+.pf2e-npc-architect .architect-workbench .delta-badge.down    { background: rgba(255, 71, 87, 0.2);  color: #ff8c96; }
+.pf2e-npc-architect .architect-workbench .delta-badge.neutral { background: rgba(255, 255, 255, 0.06); color: #8f8c84; }
+
+.pf2e-npc-architect .architect-workbench .wb-action-bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-action-bar .apply-scaling-btn {
+    flex: 1;
+    height: 40px;
+    font-size: 0.96em;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-action-bar .quick-forge-btn {
+    height: 40px;
+}
+
+/* ==========================================================================
+   CLASS BUILDER WORKBENCH & TIER PILLS
+   ========================================================================== */
+.pf2e-npc-architect .architect-workbench .wb-builder-toolbar {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: #7e7b73;
+    border: 1px dashed #33322e;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.pf2e-npc-architect .architect-workbench .wb-empty-state i {
+    font-size: 2.2em;
+    margin-bottom: 10px;
+    color: #5a574f;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-builder-meta {
+    flex-direction: row;
+    align-items: end;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-caster-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-seed-bar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.pf2e-npc-architect .architect-workbench .seed-preset-btn {
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 4px;
+    background: #1b1a18;
+    border: 1px solid #3a3833;
+    color: #cfccc4;
+    font-size: 0.78em;
+    font-weight: 700;
+    cursor: pointer;
+    flex: 1;
+    transition: all 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench .seed-preset-btn:hover {
+    background: rgba(212, 163, 74, 0.16);
+    border-color: #d4a34a;
+    color: #ffe3a8;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-tier-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78em;
+    color: #9e9b93;
+    padding: 0 4px;
+}
+
+.pf2e-npc-architect .architect-workbench .legend-pills {
+    display: flex;
+    gap: 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-grid-shell {
+    border: 1px solid #2e2d2a;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #121211;
+}
+
+.pf2e-npc-architect .architect-workbench .builder-grid-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 8px;
+    background: #1d1c1a;
+    border-bottom: 1px solid #353430;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #9e9b93;
+}
+
+.pf2e-npc-architect .architect-workbench .level-container {
+    max-height: 390px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #44433e #121211;
+}
+
+.pf2e-npc-architect .architect-workbench .level-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    border-bottom: 1px solid #22211e;
+    transition: background 0.12s;
+}
+
+.pf2e-npc-architect .architect-workbench .level-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.pf2e-npc-architect .architect-workbench .level-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.pf2e-npc-architect .architect-workbench .level-row.drag-over {
+    background: rgba(212, 163, 74, 0.14);
+    box-shadow: inset 0 0 0 1px #d4a34a;
+}
+
+.pf2e-npc-architect .architect-workbench .col-lvl   { flex: 0 0 28px; text-align: center; font-weight: 800; font-size: 0.86em; color: #c8c5bc; }
+.pf2e-npc-architect .architect-workbench .col-pill  { flex: 0 0 42px; text-align: center; }
+.pf2e-npc-architect .architect-workbench .col-copy  { flex: 0 0 24px; text-align: center; }
+.pf2e-npc-architect .architect-workbench .col-skill { flex: 0 0 120px; padding: 0 3px; }
+.pf2e-npc-architect .architect-workbench .col-drop  { flex: 1; min-width: 140px; }
+
+/* Color-Coded Tier Pills */
+.pf2e-npc-architect .architect-workbench .tier-pill,
+.pf2e-npc-architect .architect-workbench .mini-tier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.pf2e-npc-architect .architect-workbench .tier-pill {
+    width: 40px;
+    height: 24px;
+    font-size: 0.7em;
+    padding: 0;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.08s, filter 0.12s;
+}
+
+.pf2e-npc-architect .architect-workbench .tier-pill:hover {
+    filter: brightness(1.18);
+    transform: translateY(-1px);
+    box-shadow: none;
+}
+
+.pf2e-npc-architect .architect-workbench .mini-tier {
+    font-size: 0.66em;
+    padding: 2px 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .tier-ext  { background: rgba(255, 71, 87, 0.2);   color: #ff808b; border: 1px solid rgba(255, 71, 87, 0.6); }
+.pf2e-npc-architect .architect-workbench .tier-high { background: rgba(240, 185, 65, 0.18); color: #ffd166; border: 1px solid rgba(240, 185, 65, 0.55); }
+.pf2e-npc-architect .architect-workbench .tier-mod  { background: rgba(90, 165, 245, 0.16); color: #84c1ff; border: 1px solid rgba(90, 165, 245, 0.5); }
+.pf2e-npc-architect .architect-workbench .tier-low  { background: rgba(155, 168, 180, 0.14); color: #b6c2cc; border: 1px solid rgba(155, 168, 180, 0.4); }
+.pf2e-npc-architect .architect-workbench .tier-ter  { background: rgba(90, 95, 100, 0.16);  color: #7c848a; border: 1px solid #3f4347; }
+
+.pf2e-npc-architect .architect-workbench .copy-row-down-btn {
+    width: 22px;
+    height: 24px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: #6b685e;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pf2e-npc-architect .architect-workbench .copy-row-down-btn:hover {
+    color: #f0ca7d;
+    border-color: rgba(212, 163, 74, 0.45);
+    background: rgba(212, 163, 74, 0.12);
+    box-shadow: none;
+}
+
+.pf2e-npc-architect .architect-workbench .skill-input {
+    height: 24px !important;
+    font-size: 0.76em !important;
+    padding: 0 6px !important;
+}
+
+.pf2e-npc-architect .architect-workbench .drop-zone {
+    min-height: 26px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px dashed #33322e;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.pf2e-npc-architect .architect-workbench .drop-placeholder {
+    font-size: 0.74em;
+    color: #5e5c55;
+    font-style: italic;
+}
+
+.pf2e-npc-architect .architect-workbench .builder-item-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #252420;
+    border: 1px solid #44423b;
+    color: #eceae4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.76em;
+}
+
+.pf2e-npc-architect .architect-workbench .builder-item-chip img {
+    border: none;
+    border-radius: 2px;
+}
+
+.pf2e-npc-architect .architect-workbench .item-rank-input {
+    width: 38px !important;
+    height: 18px !important;
+    font-size: 0.85em !important;
+    padding: 0 3px !important;
+    text-align: center;
+}
+
+.pf2e-npc-architect .architect-workbench .delete-item-btn {
+    color: #e06c75;
+    cursor: pointer;
+    margin-left: 2px;
+}
+
+.pf2e-npc-architect .architect-workbench .delete-item-btn:hover {
+    color: #ff99a4;
+}
+
+/* Connections Tab */
+.pf2e-npc-architect .architect-workbench .wb-connections-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #2c2b28;
+    padding-bottom: 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .connection-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 6px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid #2c2b28;
+    border-radius: 5px;
+}
+
+.pf2e-npc-architect .architect-workbench .connection-row .conn-id,
+.pf2e-npc-architect .architect-workbench .connection-row .conn-label {
+    flex: 1;
+}
+
+.pf2e-npc-architect .architect-workbench .conn-pill-toggle {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    border-radius: 4px;
+    background: #141413;
+    border: 1px solid #383732;
+    color: #cfccc4;
+    font-size: 0.82em;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+/* ==========================================================================
+   CENTRALIZED FOUNDRY V14 DIALOGV2 THEME (Phase 3)
+   ========================================================================== */
+   .pf2e-npc-architect.architect-v2-dialog .window-content {
+    background: #171615;
+    color: #e6e4df;
+    padding: 16px;
+    border-top: 1px solid #353430;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .dialog-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-field > label {
+    font-size: 0.76em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #a6a39a;
+}
+
+.pf2e-npc-architect.architect-v2-dialog input[type="text"],
+.pf2e-npc-architect.architect-v2-dialog input[type="number"],
+.pf2e-npc-architect.architect-v2-dialog select,
+.pf2e-npc-architect.architect-v2-dialog textarea {
+    background: #10100f !important;
+    color: #eceae4 !important;
+    border: 1px solid #3a3833 !important;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 0.92em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.pf2e-npc-architect.architect-v2-dialog select option {
+    background: #1a1918 !important;
+    color: #eceae4 !important;
+}
+
+.pf2e-npc-architect.architect-v2-dialog input:focus,
+.pf2e-npc-architect.architect-v2-dialog select:focus,
+.pf2e-npc-architect.architect-v2-dialog textarea:focus {
+    outline: none;
+    border-color: #d4a34a !important;
+    box-shadow: 0 0 0 2px rgba(212, 163, 74, 0.18);
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-check-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #32312d;
+    border-radius: 4px;
+    padding: 8px 12px;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-check-row.master {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: #4d4b44;
+    font-weight: 700;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-trait-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.88em;
+    padding: 6px 8px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid #2e2d2a;
+    border-radius: 4px;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-trait-grid label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    color: #e0ded8;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-file-btn {
+    flex: 0 0 34px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #44423c;
+    color: #e6e4df;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .v2-file-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #d4a34a;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .form-footer {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #302f2b;
+    margin-top: 4px;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .form-footer button {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid #4a4842;
+    color: #e6e4df;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .form-footer button:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: #706d63;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .form-footer button.primary,
+.pf2e-npc-architect.architect-v2-dialog .form-footer button[data-action="yes"] {
+    background: rgba(212, 163, 74, 0.22);
+    border-color: #d4a34a;
+    color: #ffe3a8;
+}
+
+.pf2e-npc-architect.architect-v2-dialog .form-footer button.danger {
+    background: rgba(190, 62, 62, 0.2);
+    border-color: #aa4444;
+    color: #ffaaaa;
+}
+/* ==========================================================================
+   STRIKE CALIBRATION & ARCHETYPE DIRECTORY
+   ========================================================================== */
+   .pf2e-npc-architect .architect-workbench .wb-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pf2e-npc-architect .architect-workbench .wb-label-row > label {
+    font-size: 0.74em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #9e9b93;
+}
+
+.pf2e-npc-architect .architect-workbench .open-directory-btn {
+    font-size: 0.74em;
+    font-weight: 700;
+    color: #f0ca7d;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pf2e-npc-architect .architect-workbench .open-directory-btn:hover {
+    color: #fff;
+    text-shadow: 0 0 6px rgba(240, 202, 125, 0.4);
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.mini {
+    height: 26px;
+    padding: 0 9px;
+    font-size: 0.76em;
+}
+
+.pf2e-npc-architect .architect-workbench .arch-btn.mini.icon-only {
+    width: 26px;
+    flex: 0 0 26px;
+    padding: 0;
+}
+
+/* Per-Strike Calibration Rows */
+.pf2e-npc-architect .architect-workbench .wb-strikes-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .strikes-calib-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-empty-note {
+    font-size: 0.84em;
+    color: #8f8c84;
+    padding: 10px 12px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px dashed #33322e;
+    border-radius: 4px;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-calib-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: #121211;
+    border: 1px solid #2b2a27;
+    border-radius: 5px;
+    transition: opacity 0.15s, border-color 0.15s;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-calib-row:hover {
+    border-color: #46443d;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-calib-row.is-skipped {
+    opacity: 0.45;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-skip-wrap {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-icon {
+    border: 1px solid #3f3d37;
+    border-radius: 4px;
+    background: #0a0a0a;
+    flex: 0 0 28px;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-name {
+    font-weight: 700;
+    font-size: 0.92em;
+    color: #f0eee8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-name i {
+    color: #9e9b93;
+    margin-right: 4px;
+    font-size: 0.85em;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-math {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 0.82em;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-old { color: #7e7b73; }
+.pf2e-npc-architect .architect-workbench .strike-new { color: #f0ca7d; font-weight: 700; }
+.pf2e-npc-architect .architect-workbench .strike-avg { color: #8f8c84; font-size: 0.92em; }
+.pf2e-npc-architect .architect-workbench .strike-sep { color: #4a4842; }
+
+.pf2e-npc-architect .architect-workbench .strike-tiers {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-tier-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-tier-lbl {
+    font-size: 0.7em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #8f8c84;
+}
+
+.pf2e-npc-architect .architect-workbench .strike-tier-pill:disabled {
+    cursor: not-allowed;
+    filter: grayscale(80%);
+}
+
+/* Archetype Directory & Preset Breakdown Tables */
+.pf2e-npc-architect .architect-workbench .wb-directory {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-table {
+    border: 1px solid #2b2a27;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #121211;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-header,
+.pf2e-npc-architect .architect-workbench .dir-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 7px 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-header {
+    background: #1d1c1a;
+    border-bottom: 1px solid #353430;
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #9e9b93;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-item {
+    border-bottom: 1px solid #22211e;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-item:last-child {
+    border-bottom: none;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-row {
+    transition: background 0.12s;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-row:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.pf2e-npc-architect .architect-workbench .dir-col-name {
+    flex: 1;
+    min-width: 170px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-right: 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-title-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.94em;
+    color: #f0eee8;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-desc {
+    font-size: 0.75em;
+    color: #8c8981;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pf2e-npc-architect .architect-workbench .preset-mod-badge {
+    font-size: 0.68em;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(212, 163, 74, 0.2);
+    border: 1px solid rgba(212, 163, 74, 0.55);
+    color: #ffe3a8;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-caster-badge {
+    font-size: 0.68em;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(132, 193, 255, 0.16);
+    border: 1px solid rgba(132, 193, 255, 0.45);
+    color: #a6d1ff;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-col-stat {
+    flex: 0 0 44px;
+    text-align: center;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-col-actions {
+    flex: 0 0 92px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+}
+/* ==========================================================================
+   EXPANDED ARCHETYPE PROGRESSION DRAWER
+   ========================================================================== */
+   .pf2e-npc-architect .architect-workbench .dir-expand-trigger {
+    cursor: pointer;
+    user-select: none;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-expand-trigger:hover .dir-title-line strong {
+    color: #f0ca7d;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-chevron {
+    font-size: 0.78em;
+    color: #7e7b73;
+    width: 12px;
+    text-align: center;
+    transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-item.is-expanded .dir-chevron {
+    transform: rotate(90deg);
+    color: #f0ca7d;
+}
+
+.pf2e-npc-architect .architect-workbench .dir-expand-drawer {
+    background: #0d0d0c;
+    border-top: 1px solid #2c2b28;
+    padding: 8px 10px 10px 10px;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-drawer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.74em;
+    color: #8f8c84;
+    margin-bottom: 6px;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-drawer-hint {
+    color: #f0ca7d;
+    font-weight: 700;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-scroll {
+    max-height: 270px;
+    overflow-y: auto;
+    border: 1px solid #262522;
+    border-radius: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #44433e #0d0d0c;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+    background: #111110;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #1c1b19;
+    color: #9e9b93;
+    font-size: 0.84em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 6px 6px;
+    text-align: center;
+    border-bottom: 1px solid #353430;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody td {
+    padding: 4px 6px;
+    text-align: center;
+    border-bottom: 1px solid #1d1c19;
+    color: #d8d5cc;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody tr.prog-row {
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody tr.prog-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody tr.prog-row:hover {
+    background: rgba(212, 163, 74, 0.14);
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody tr.prog-row.is-actor-level {
+    background: rgba(212, 163, 74, 0.11);
+    box-shadow: inset 3px 0 0 #d4a34a;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table tbody tr.prog-row.is-target-level {
+    box-shadow: inset 3px 0 0 #56a8e8;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table .prog-lvl {
+    font-weight: 800;
+    color: #f0eee8;
+    text-align: left;
+    padding-left: 10px;
+    white-space: nowrap;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-now-dot {
+    font-size: 0.68em;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 2px;
+    margin-left: 4px;
+    background: rgba(212, 163, 74, 0.25);
+    border: 1px solid rgba(212, 163, 74, 0.6);
+    color: #ffe3a8;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table .prog-dc {
+    color: #a6d1ff;
+    font-weight: 600;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-table .prog-extras {
+    text-align: left;
+    max-width: 240px;
+    white-space: normal;
+    line-height: 1.3;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-skill-tag {
+    display: inline-block;
+    color: #9df5c2;
+    margin-right: 6px;
+    font-size: 0.92em;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-item-tag {
+    display: inline-block;
+    color: #e6e4df;
+    font-size: 0.92em;
+}
+
+.pf2e-npc-architect .architect-workbench .prog-muted {
+    color: #4f4d47;
+}
+
+/* Tier-Tinted Numeric Columns */
+.pf2e-npc-architect .architect-workbench .prog-tier-ext  { color: #ff8e97 !important; font-weight: 700; }
+.pf2e-npc-architect .architect-workbench .prog-tier-high { color: #ffd678 !important; font-weight: 700; }
+.pf2e-npc-architect .architect-workbench .prog-tier-mod  { color: #95cbff !important; }
+.pf2e-npc-architect .architect-workbench .prog-tier-low  { color: #b6c2cc !important; }
+.pf2e-npc-architect .architect-workbench .prog-tier-ter  { color: #7c848a !important; }
